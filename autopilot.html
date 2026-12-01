@@ -23,6 +23,7 @@
           <li><a href="safety.html">Safety</a></li>
           <li><a href="pipeline.html">Pipeline</a></li>
           <li><a href="autopilot.html" aria-current="page">Autopilot</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
           <li><a href="release.html">Release</a></li>
           <li><a href="about.html">Makers</a></li>
         </ul>
@@ -129,8 +130,9 @@
           <div><span class="kicker">Chapter <span class="num">3</span></span><h2 id="gaps-h">Questions for the gaps</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">Eidolon asks only about the fields that are still empty. It never asks again about a field that your dump filled. It always asks about an empty field and never guesses. That rule also covers how to handle permission prompts when no one watches. The rule came after the live test on 2026-10-13. In that test, the interview filled in the permission choice and did not ask.</p>
-          <p>The questions it may ask are these:</p>
+          <p class="initial">Eidolon looks only at the fields that are still empty. It never asks again about a field that your dump filled.</p>
+          <p>For each empty field, Eidolon proposes a default. The default is the recommended option, or what the project and your session file already show. Eidolon lists each default in the reflect-back and marks it as a suggestion. One yes confirms them all.</p>
+          <p>Eidolon asks a question only when it cannot propose a default, or when you want to change one. The questions that can come up are these:</p>
           <ul>
             <li>which shape fits</li>
             <li>how you will know it is done</li>
@@ -139,7 +141,8 @@
             <li>what it must never do</li>
             <li>how to handle permission prompts</li>
           </ul>
-          <p>For permission prompts, the recommended answer is an allowlist of the commands it needs. The other choice is auto mode.</p>
+          <p>The permission prompts are the one exception. Eidolon never proposes an answer for them. It asks every time, with two choices: an allowlist of the commands the run needs, which is the recommended one, or auto mode. An unattended run gets this choice up front, and a stalled prompt is not the way to find out.</p>
+          <p>The rule came after the live test on 2026-10-13. In that test, the interview filled in the permission choice and did not ask.</p>
         </div>
       </section>
 
@@ -261,6 +264,7 @@ run both and print the last 5 lines of output. Do not edit files under
         <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
         <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.1.2/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.1.2/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>New to the words? The <a href="glossary.html">Glossary</a> explains each term in plain language.</p>
       </div>
     </div>
   </footer>
