@@ -16,7 +16,7 @@
   <header class="masthead">
     <div class="mast-inner">
       <p class="brand"><a href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg><span>Eidolon</span></a></p>
-      <p class="dateline">v0.1.2, October 2026</p>
+      <p class="dateline">v0.1.3, October 2026</p>
       <nav class="site-nav" aria-label="Site">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -203,7 +203,7 @@
             <blockquote><p>a guard that claims more than it does is worse than none; this is the honest list</p></blockquote>
             <figcaption>From <cite>hooks/README.md</cite>, the eidolon repository</figcaption>
           </figure>
-          <p class="initial">These are the shapes the checks and the deny floor do not cover, as of v0.1.1. Review rounds 5 and 6 closed the earlier list. Scripts named on a command line are now read and judged. So are <code>node -e</code> and <code>python -c</code> bodies. Git aliases are expanded. Subshells are scoped. Encoded PowerShell commands are decoded. Archive escapes, hard links onto records and <code>GIT_DIR</code> prefixes block.</p>
+          <p class="initial">These are the shapes the checks and the deny floor do not cover, as of v0.1.3. Review rounds 5 and 6 closed the earlier list. Scripts named on a command line are now read and judged. So are <code>node -e</code> and <code>python -c</code> bodies. Git aliases are expanded. Subshells are scoped. Encoded PowerShell commands are decoded. Archive escapes, hard links onto records and <code>GIT_DIR</code> prefixes block.</p>
           <ul>
             <li>A script named on the command line is read once, one level deep, and judged by what it says. A path the script builds at run time is not resolved, so such a script asks you instead of blocking. A module the script imports, a script it runs, a file it writes and then runs, and the test files that <code>node --test</code> runs are not read. The scan is lexical. A call spelled in a way the patterns miss passes.</li>
             <li>A script outside the project folder is not read. A worker with a lane is asked about it. The controller is not.</li>
@@ -229,8 +229,9 @@
             <blockquote><p>When a hook, an evaluator or a wiring entry changes, change this file in the same commit; never silence the check.</p></blockquote>
             <figcaption>From <cite>hooks/README.md</cite>, the eidolon repository</figcaption>
           </figure>
-          <p>Before v0.1.0, the hooks went through three review rounds and the installer through two, with the findings fixed test first. Rounds 5 and 6 followed for v0.1.1, both by execution, and round 6 fixed what round 5 had over-blocked. Each round replayed the previous round's payloads and 60 ordinary developer commands, so a fix that blocked normal work showed up. The <a href="release.html">release page</a> has the counts.</p>
-          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.1.3/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every round, gate and live test, and each open item with the check that settles it.</p>
+          <p>Before v0.1.0, the hooks went through three review rounds and the installer through two, with the findings fixed test first. Each of those rounds replayed the previous round's payloads and 60 ordinary developer commands, so a fix that blocked normal work showed up. The <a href="release.html#rounds">release page</a> has their counts.</p>
+          <p>Rounds 5 and 6 followed for v0.1.1. Round 5 was a review by execution, and round 6 fixed what round 5 had over-blocked. The changelog and one fix record describe the two rounds, and neither counts findings by severity.</p>
+          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.1.3/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every round, gate and live test of v0.1.0, and each open item with the check that settles it.</p>
         </div>
       </section>
     </div>
@@ -240,7 +241,7 @@
       <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg>
       <div>
         <h2>Colophon</h2>
-        <p>Every claim on these pages traces to a document in the three repositories.</p>
+        <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
         <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.1.2/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.1.2/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
       </div>

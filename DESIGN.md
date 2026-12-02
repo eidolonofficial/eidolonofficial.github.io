@@ -242,6 +242,42 @@ Every version-bound string on the pages (the masthead dateline, the ledger pill,
 its SHA-256, the tag links, the npm version) comes from `versions.json`. A release is one edit of
 that file, then `node release.mjs`, which rewrites the pages; `node check.mjs` runs
 `node release.mjs --check` and refuses a page that disagrees with the file. The pages make no
-network request of their own, so the numbers are synced at publish time, never at view time. The
-dateline and the pill show the Hearth release, the thing a visitor installs; the ledger lists every
-repository's own tag.
+network request of their own, so the numbers are synced at publish time, never at view time.
+
+The ledger rows are the one part typed by hand. `versions.json` holds every row: the three current
+tags, and under `history` each older tag with its repository, commit and test count. At a release the
+old row moves into `history` and the new row goes onto both pages. The check fails unless each ledger
+holds exactly the rows in the file, so the two copies cannot drift.
+
+`release.mjs` refuses a `versions.json` with a malformed field before it reads a page, in both modes.
+A tag with a suffix, a hash that is not 64 lower-case hex digits, a date that does not exist and a
+test count with a full stop are four such fields.
+
+Three numbers appear, one for each repository: the Eidolon skill, the Setup skill, and Hearth, the
+installer that ships both. The masthead dateline and the hero line sit beside the name Eidolon, so
+they show the Eidolon tag. The ledger pill shows the Hearth release, the thing a visitor installs,
+and the line under it names all three tags. The hero says once, under its buttons, why the numbers
+differ. The ledger lists every repository's own tags.
+
+`release.mjs` finds each bound string by the text around it. The zip hash stands at three marked
+places only: inside `<code class="hash">`, after `.Hash -ne '` in the PowerShell block, and between
+`echo "` and `  Hearth.zip"` in the shasum line. A hash anywhere else, such as the prompt hash in an
+exhibit, is never rewritten, and the check fails if the zip hash appears outside those places. The
+check also fails when a rule matches no page, because that rule binds nothing.
+
+The check refuses a version string that the file does not hold. The known ones are the tags in the
+ledger, the npm version and the Claude Code versions under `claudeCode`. It reads a version at the end
+of a sentence and a short form such as v0.2 or v0.2.x, so the tag of a release that has not shipped
+fails. It does not read a bare two-part number such as 0.2, because the pages hold many of those
+(PowerShell 5.1, an 8.3 short name).
+
+The sentence that opens the known gaps on the Safety page ends with "as of" and a tag. That tag is the
+`gaps` field: the tag at which a person last compared the list with `hooks/README.md`. The check fails
+while `gaps` differs from the Eidolon tag, so a release cannot stamp the list without that comparison.
+
+`node --test release.test.mjs` runs the rules on copies of the site: two made-up releases with
+different values in each stream, one planted defect for each refusal of the check, and a set of typos
+in `versions.json`.
+
+A number that the file cannot hold, such as a measurement, carries its date or its source beside it.
+When no document in the three repositories records it, the page says so.

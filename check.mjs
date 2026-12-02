@@ -18,7 +18,7 @@ import { spawnSync } from 'node:child_process';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PAGES = ['index.html', 'safety.html', 'pipeline.html', 'autopilot.html', 'release.html', 'about.html'];
-const TEXT_EXT = new Set(['.html', '.css', '.mjs', '.svg', '.txt', '.md']);
+const TEXT_EXT = new Set(['.html', '.css', '.mjs', '.svg', '.txt', '.md', '.yml', '.json']);
 const DASH = /[\u2013\u2014]|&(?:ndash|mdash);|&#(?:8211|8212|x2013|x2014);/i;
 const LEGACY = new RegExp(['Fable', 'fox'].join(''), 'i');
 const SCRIPT_TAG = new RegExp('<' + 'script\\b', 'i');
@@ -107,7 +107,7 @@ for (const file of htmlFiles) {
       for (const page of PAGES) if (!navs[0][2].includes(`href="${page}"`)) fail(`${name}: masthead nav lacks ${page}`);
       if ((navs[0][2].match(/aria-current="page"/g) || []).length !== 1) fail(`${name}: masthead nav needs exactly one aria-current="page"`);
     }
-    // the dateline is the shown release and its month; release.mjs --check holds the exact value
+    // the dateline is the Eidolon tag and its month; release.mjs --check holds the exact value
     if (!/<p class="dateline">v\d+\.\d+\.\d+, [A-Z][a-z]+ \d{4}<\/p>/.test(mastheads[0][1])) fail(`${name}: masthead lacks the dateline (vX.Y.Z, Month YYYY)`);
   }
   const siteNavs = html.match(/<nav\b[^>]*aria-label="Site"/gi) || [];

@@ -25,9 +25,16 @@
     "version": "0.1.2",
     "date": "2026-10-14"
   },
+  "gaps": "v0.1.3",
+  "claudeCode": [
+    "2.1.206",
+    "2.1.295"
+  ],
   "history": [
-    "v0.1.0",
-    "v0.1.1",
-    "v0.1.2"
+    { "repo": "eidolon", "tag": "v0.1.2", "commit": "6a416f0", "tests": "326 pass, 0 fail" },
+    { "repo": "hearth", "tag": "v0.1.1", "commit": "f2d8279", "tests": "36 pass, and 320 pass with 6 skipped in the bundled eidolon suite" },
+    { "repo": "eidolon", "tag": "v0.1.1", "commit": "34bb266", "tests": "326 pass, 0 fail" },
+    { "repo": "eidolon", "tag": "v0.1.0", "commit": "0674346", "tests": "285 pass, 0 fail" },
+    { "repo": "hearth", "tag": "v0.1.0", "commit": "e409427", "tests": "28 pass" }
   ]
 }
