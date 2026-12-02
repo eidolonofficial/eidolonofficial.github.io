@@ -148,14 +148,15 @@ em { font-style: italic; }
 .site-nav a { display: block; padding: 8px 14px; border-radius: var(--r-pill); color: var(--text); text-decoration: none; font-size: 0.9375rem; font-weight: 500; transition: background-color var(--t-quick), color var(--t-quick); }
 .site-nav a:hover { background: var(--glow-faint); }
 .site-nav a[aria-current="page"] { background: var(--btn); color: var(--onbtn); }
-@media (max-width: 860px) {
+@media (max-width: 1040px) {
   .mast-inner { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
   .dateline { margin-left: auto; }
   .site-nav { margin: 0 -10px; width: calc(100% + 20px); }
   .site-nav ul { justify-content: space-between; }
   .site-nav a { padding: 8px 10px; font-size: 0.875rem; }
 }
-@media (max-width: 420px) { .site-nav ul { justify-content: space-between; } .site-nav a { padding: 6px 5px; font-size: 0.78rem; } .hero-copy .kicker { letter-spacing: 0.08em; font-size: 0.6875rem; } }
+@media (max-width: 600px) { .site-nav a { padding: 6px 4px; font-size: 0.8125rem; } }
+@media (max-width: 420px) { .site-nav ul { justify-content: space-between; } .site-nav a { padding: 6px 3px; font-size: 0.75rem; } .hero-copy .kicker { letter-spacing: 0.08em; font-size: 0.6875rem; } }
 @media (max-width: 340px) { .dateline { display: none; } }
 
 /* Buttons with the mirror shine */

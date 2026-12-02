@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eidolon pipeline</title>
-  <meta name="description" content="The persona pipeline: agent files, model tiers, wave plans, briefs, the dispatch log, review swarms and the engineering principles.">
+  <meta name="description" content="The build pipeline: tiers and stops, the executor, the roster of agents, the brief, the review lenses, the fix loop and the cold verify.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="lantern.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +16,14 @@
   <header class="masthead">
     <div class="mast-inner">
       <p class="brand"><a href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg><span>Eidolon</span></a></p>
-      <p class="dateline">v0.1.3, October 2026</p>
+      <p class="dateline">v0.2.0, December 2026</p>
       <nav class="site-nav" aria-label="Site">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="safety.html">Safety</a></li>
           <li><a href="pipeline.html" aria-current="page">Pipeline</a></li>
           <li><a href="autopilot.html">Autopilot</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
           <li><a href="release.html">Release</a></li>
           <li><a href="about.html">Makers</a></li>
         </ul>
@@ -41,7 +42,7 @@
           <p class="kicker">On the build, or the workshop under the hill</p>
           <h1>The persona pipeline</h1>
           <p class="dek">How one session conducts a company of named agents, from a spec you approve to a single commit.</p>
-          <p class="lead">In build mode, your main Claude Code session conducts. It plans and hands each piece of work to a named agent. It checks each result against the files on disk, and it makes the one commit at the end. All of it runs on Claude Code's own agents, hooks and settings.</p>
+          <p class="lead">In build mode, your main Claude Code session conducts. It plans and hands each piece of work to a named agent. A script runs the parallel build, the gate, the review lenses and at most two fix rounds. The conductor checks each result against the files on disk, and it makes the one commit at the end.</p>
         </div>
         <div class="emblem"><svg class="orrery" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="200" cy="200" r="194" stroke-width="1" stroke-dasharray="1 9"/><circle cx="200" cy="200" r="176" stroke-width=".75" opacity=".7"/><circle cx="200" cy="200" r="150" stroke-width="1" stroke-dasharray="10 8" opacity=".45"/></g><g fill="currentColor"><circle cx="200" cy="24" r="4"/><circle cx="352" cy="288" r="3"/><circle cx="62" cy="310" r="2.5"/></g></svg><svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="27" r="9"/><circle cx="24" cy="27" r="13" stroke-dasharray="3.4 3.4" stroke-width="3.5"/><circle cx="24" cy="27" r="2.5"/><circle cx="45" cy="44" r="6"/><circle cx="45" cy="44" r="9" stroke-dasharray="2.6 2.6" stroke-width="3"/><circle cx="45" cy="44" r="1.8"/></g></svg></div>
       </div>
@@ -51,73 +52,162 @@
       <nav class="toc reveal" aria-label="Chapters">
         <div class="toc-head"><svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15l15-6 20 6 15-6v40l-15 6-20-6-15 6z"/><path d="M22 9v40M42 15v40"/></g><path class="v-path" d="M12 42c6-2 7-11 15-11s10 7 18-4" fill="none" stroke-width="1.5" stroke-dasharray="2.5 3" stroke-linecap="round"/><circle class="v-glow" cx="46" cy="26" r="2.5"/></svg><h2>In this piece</h2></div>
         <ol>
-          <li><a href="#stages"><span class="n">1</span>The stages of a build</a></li>
-          <li><a href="#agents"><span class="n">2</span>Agent files</a></li>
-          <li><a href="#tiers"><span class="n">3</span>A model tier for every dispatch</a></li>
-          <li><a href="#waves"><span class="n">4</span>A wave plan before a swarm</a></li>
-          <li><a href="#brief"><span class="n">5</span>The brief</a></li>
-          <li><a href="#log"><span class="n">6</span>The dispatch log and the worker hooks</a></li>
-          <li><a href="#causal"><span class="n">7</span>Causal logic as a persona rail</a></li>
-          <li><a href="#swarms"><span class="n">8</span>Review swarms</a></li>
-          <li><a href="#principles"><span class="n">9</span>The engineering principles</a></li>
+          <li><a href="#stages"><span class="n">1</span>The line of a build</a></li>
+          <li><a href="#tiers"><span class="n">2</span>Tiers and human stops</a></li>
+          <li><a href="#executor"><span class="n">3</span>The executor</a></li>
+          <li><a href="#agents"><span class="n">4</span>The roster of agents</a></li>
+          <li><a href="#waves"><span class="n">5</span>The wave plan</a></li>
+          <li><a href="#brief"><span class="n">6</span>The brief</a></li>
+          <li><a href="#lenses"><span class="n">7</span>Review lenses and one table</a></li>
+          <li><a href="#fixes"><span class="n">8</span>The bounded fix loop</a></li>
+          <li><a href="#verify"><span class="n">9</span>The cold verify and the close</a></li>
+          <li><a href="#causal"><span class="n">10</span>Causal logic as a persona rail</a></li>
+          <li><a href="#principles"><span class="n">11</span>The engineering principles</a></li>
         </ol>
       </nav>
 
       <section class="chapter split" id="stages" aria-labelledby="stages-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15l15-6 20 6 15-6v40l-15 6-20-6-15 6z"/><path d="M22 9v40M42 15v40"/></g><path class="v-path" d="M12 42c6-2 7-11 15-11s10 7 18-4" fill="none" stroke-width="1.5" stroke-dasharray="2.5 3" stroke-linecap="round"/><circle class="v-glow" cx="46" cy="26" r="2.5"/></svg>
-          <div><span class="kicker">Chapter <span class="num">1</span></span><h2 id="stages-h">The stages of a build</h2></div>
+          <div><span class="kicker">Chapter <span class="num">1</span></span><h2 id="stages-h">The line of a build</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">A build runs these stages in order:</p>
+          <p class="initial">A build takes one work item to one commit. It runs these stages in order:</p>
           <ol class="stages">
-            <li>specify</li>
-            <li>plan</li>
-            <li>build</li>
-            <li>review</li>
-            <li>synthesize</li>
-            <li>verify</li>
-            <li>ship (only when the change deploys)</li>
-            <li>close</li>
+            <li><strong>specify</strong>: a look at the project, a short interview and the tier. The result is a spec for you to approve.</li>
+            <li><strong>plan</strong>: an inventory, the work items and the agent count. The result is the wave plan.</li>
+            <li><strong>build</strong>: agents build in parallel chains, each with its test first.</li>
+            <li><strong>gate</strong>: the own check commands of the project run as one check.</li>
+            <li><strong>review</strong>: the lenses of the tier read the change in parallel.</li>
+            <li><strong>fix</strong>: at most two rounds.</li>
+            <li><strong>synthesize</strong>: one table of all the problems.</li>
+            <li><strong>verify</strong>: a fresh agent checks the change against the spec.</li>
+            <li><strong>ship</strong>: only when the change deploys.</li>
+            <li><strong>close</strong>: the one commit of record and the decision record.</li>
           </ol>
-          <p>You approve the spec before work starts. You approve the plan on standard or larger work. At the end, you approve the visual or runtime result.</p>
-          <p>The verifier is a fresh agent. It sees only the diff, the spec and the rubric. A third failed verify means that the plan was wrong. Then the conductor makes a new plan and does not fix the old one again. Only the close stage commits.</p>
-        </div>
-      </section>
-
-      <section class="chapter split" id="agents" aria-labelledby="agents-h">
-        <header class="chapter-head">
-          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="26" rx="15" ry="19"/><ellipse cx="32" cy="26" rx="11" ry="15"/><path d="M32 45v9"/><path d="M23 56h18"/><path d="M28 9.5l2-3 2 3"/></g><path class="v-glint" d="M26 20l6-6M26.5 27l11-11" fill="none" stroke-width="1.25" stroke-linecap="round"/></svg>
-          <div><span class="kicker">Chapter <span class="num">2</span></span><h2 id="agents-h">Agent files</h2></div>
-        </header>
-        <div class="chapter-body">
-          <div class="with-note">
-            <div>
-              <p class="initial">Setup writes one file per persona into <code>.claude/agents/</code>. Each file says when to use that agent. It gives the agent the fewest tools that do the job. Reviewers get Read, Grep, Glob and Bash. Builders also get Edit and Write. No agent gets the Agent tool. The dispatch gate blocks a worker that tries to dispatch anyway.</p>
-            </div>
-            <aside class="note" aria-label="Still open: spawn depth">
-              <span class="label">Still open</span>
-              <p>In the live test, a spawn depth of 1 did not remove the Agent tool from a worker. So the dispatch guard is the control that stops recursion. No test shows yet whether Claude Code itself refuses a spawn at depth 1. The guard blocks the call first.</p>
-            </aside>
-          </div>
-          <p>Each file sets a model, an effort level and a turn limit. Each file also carries these parts:</p>
-          <ul>
-            <li>the mandate of the persona</li>
-            <li>its anchors, the named standards it works to</li>
-            <li>for the house persona, its problem-solving method: the root-cause framework it tries first</li>
-            <li>what it must never do</li>
-            <li>the reasoning and brief sections below</li>
-          </ul>
-          <p>Each file must pass a lint script.</p>
+          <figure class="exhibit reveal">
+            <figcaption><span class="label">Exhibit A</span> The line of a build, word for word from <code>README.md</code> in the eidolon repository</figcaption>
+            <pre class="soft"><code>spec (you approve) -&gt; wave plan -&gt; parallel build -&gt; gate -&gt; review lenses -&gt; up to two fix rounds
+  -&gt; one table of findings -&gt; cold-context verify -&gt; final review (you) -&gt; commit of record</code></pre>
+          </figure>
+          <p>Only the close stage makes the commit of record. Before any change, the conductor states the commit that the build starts from. That commit is the rollback point.</p>
         </div>
       </section>
 
       <section class="chapter split" id="tiers" aria-labelledby="tiers-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="32" r="10"/><circle cx="19" cy="32" r="4"/><path d="M29 32h27"/><path d="M48 32v8M54 32v6M40 32v5"/></g></svg>
-          <div><span class="kicker">Chapter <span class="num">3</span></span><h2 id="tiers-h">A model tier for every dispatch</h2></div>
+          <div><span class="kicker">Chapter <span class="num">2</span></span><h2 id="tiers-h">Tiers and human stops</h2></div>
         </header>
         <div class="chapter-body">
+          <p class="initial">Risk picks the tier, never the file count. The tier is what the change can break, expose or lose, and how hard it is to undo. Eidolon states the tier and the reason before it builds. Between two tiers it takes the higher one.</p>
+          <div class="table stack">
+            <table role="table">
+              <caption>Three tiers, what each one runs and where each one stops</caption>
+              <thead role="rowgroup">
+                <tr role="row"><th scope="col" role="columnheader">Tier</th><th scope="col" role="columnheader">When</th><th scope="col" role="columnheader">Lenses</th><th scope="col" role="columnheader">Human stops</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">Trivial</th><td role="cell" data-label="When">Low risk and easy to undo. It touches none of the high-risk areas.</td><td role="cell" data-label="Lenses">One: <code>qa-test-lead</code>, when behavior changed.</td><td role="cell" data-label="Human stops">None. The last report says what changed and how to undo it.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Standard</th><td role="cell" data-label="When">A feature, or a change to a surface that people or programs use. None of the high-risk marks.</td><td role="cell" data-label="Lenses">Four: <code>security-red</code>, <code>security-blue</code>, <code>trust-safety-architect</code> and <code>qa-test-lead</code>.</td><td role="cell" data-label="Human stops">Two: the spec, and one final review before the commit.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">High risk</th><td role="cell" data-label="When">Any one of these:<ul><li>auth or payments</li><li>personal data</li><li>a public surface</li><li>a migration or a guard</li><li>anything hard to undo</li></ul></td><td role="cell" data-label="Lenses">The standard four, with <code>security-red</code> once for each attack surface. Fire drills run first.</td><td role="cell" data-label="Human stops">Three: the spec, the plan and the final review.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>If you name a tier that is lower than its reading of the risk, Eidolon follows yours and says so once in the spec. It raises the tier as soon as the work shows more risk than it assumed.</p>
+          <h3 id="stops">Stops at the edges</h3>
+          <p>A stop in the middle of a run stalls every agent behind it. So a build stops only at the edges, when you decide best: before work starts, and when the whole result is in front of you.</p>
+          <ul>
+            <li>The spec: you approve it before the plan exists. This stop is at standard and high risk.</li>
+            <li>The plan: at high risk only, you approve the wave plan with its agent count and any hired expert.</li>
+            <li>The final review: Eidolon shows what changed, the disposition table, the verdict of the verify and any screenshots. It asks the rows that need a human call in one round.</li>
+          </ul>
+          <p>A stop repeats when what you approved changes. That means a changed spec, or at high risk a changed plan.</p>
+          <h3 id="consent">Consent moments</h3>
+          <p>At any tier, Eidolon asks you first before one of five actions. None of them counts as a tier stop.</p>
+          <ul>
+            <li>Install a skill or a plugin.</li>
+            <li>Seat the primary persona, your own house agent.</li>
+            <li>Deploy a change.</li>
+            <li>Run something that you cannot undo.</li>
+            <li>Send destructive work to an agent.</li>
+          </ul>
+          <p>A rise in the agent count also needs your yes. Each question names who a wrong answer harms. A run of the executor cannot pause, so Eidolon asks a consent question before the run starts.</p>
+        </div>
+      </section>
+
+      <section class="chapter split" id="executor" aria-labelledby="executor-h">
+        <header class="chapter-head">
+          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="19"/><circle cx="32" cy="34" r="23" stroke-dasharray="1.5 4.5"/><path d="M32 22v12l8 5"/><circle cx="32" cy="34" r="1.6"/><path d="M32 11V6"/><path d="M27 6h10"/></g></svg>
+          <div><span class="kicker">Chapter <span class="num">3</span></span><h2 id="executor-h">The executor</h2></div>
+        </header>
+        <div class="chapter-body">
+          <p class="initial">The executor is a script, <code>workflows/eidolon-pipeline.js</code>. It runs the build, the gate, the review lenses and the fix loop with no turn of the conductor between agents.</p>
+          <ol>
+            <li>Every chain starts at once. The steps of one chain run in order.</li>
+            <li>One agent runs the full gate.</li>
+            <li>Every lens starts at once.</li>
+            <li>The fix loop runs: one fixer, the gate again, and a separate agent that checks the fixes. It repeats at most twice.</li>
+          </ol>
+          <p>A chain is an ordered list of work items. Items that share a write root, or that depend on each other, go in one chain. Every other item is a chain of its own.</p>
+          <dl class="facts">
+            <div><dt>Path A</dt><dd>The host has the Workflow tool. The main session starts the script with it, from an args object that it saves first as <code>.claude/waves/&lt;date&gt;-&lt;slug&gt;-args.json</code>. This is the choice at standard and high risk.</dd></div>
+            <div><dt>Path B</dt><dd>The host has no Workflow tool, or the work is trivial. The same stages run by direct dispatch with the same prompts. One message starts the first step of every chain, and the conductor runs the gate itself.</dd></div>
+            <div><dt>What it returns</dt><dd>An object with eight fields:<ul><li><code>build</code></li><li><code>finalGate</code></li><li><code>reviews</code></li><li><code>mustFixCount</code></li><li><code>fixRounds</code></li><li><code>unresolved</code></li><li><code>errors</code></li><li><code>status</code></li></ul>The status is <code>GREEN</code> or <code>RED-SURFACE-TO-CONTROLLER</code>.</dd></div>
+            <div><dt>One tree</dt><dd>Every agent works in the caller's tree. So chains have separate write roots. The conductor dispatches work that needs its own worktree directly, and it merges that work before any gate.</dd></div>
+            <div><dt>After it returns</dt><dd>The script stops after the fix loop. The conductor then dispatches the architect and the verifier itself.</dd></div>
+          </dl>
+          <figure class="pullquote">
+            <blockquote><p>a report is what an agent claims; state is what is true on disk</p></blockquote>
+            <figcaption>From <cite>references/conductor-standard.md</cite>, the eidolon repository</figcaption>
+          </figure>
+          <p>So the return is a claim. The conductor reads the tree and the diff against the write roots of the plan, and it runs the gate itself, before it trusts <code>GREEN</code>. A lens that sent no report does not appear in the reviews. The conductor runs it again or says that it did not review the change.</p>
+          <div class="with-note">
+            <p>The tests of the script run it with fake agents. The first real run was on 2026-12-01, in a scratch fixture. It built a small helper in two chains, then ran the gate, four lenses and one fix round. That was ten agents in all, and the status was <code>GREEN</code>.</p>
+            <aside class="note" aria-label="What one run does not show">
+              <span class="label">What this does not do</span>
+              <p>This is one run in one fixture. It does not show how the executor behaves on your project, or on a larger change.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter split" id="agents" aria-labelledby="agents-h">
+        <header class="chapter-head">
+          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="26" rx="15" ry="19"/><ellipse cx="32" cy="26" rx="11" ry="15"/><path d="M32 45v9"/><path d="M23 56h18"/><path d="M28 9.5l2-3 2 3"/></g><path class="v-glint" d="M26 20l6-6M26.5 27l11-11" fill="none" stroke-width="1.25" stroke-linecap="round"/></svg>
+          <div><span class="kicker">Chapter <span class="num">4</span></span><h2 id="agents-h">The roster of agents</h2></div>
+        </header>
+        <div class="chapter-body">
+          <p class="initial">Eidolon ships a roster of 17 runnable agent files in its <code>agents</code> folder. A script makes them from the persona files in <code>references/personas</code>, and a check mode proves that the two stay in step. Each file sets the tools, the model and the effort of one role.</p>
+          <div class="table stack">
+            <table role="table">
+              <caption>The roster, by role</caption>
+              <thead role="rowgroup">
+                <tr role="row"><th scope="col" role="columnheader">Role</th><th scope="col" role="columnheader">Agent files</th><th scope="col" role="columnheader">Tools</th><th scope="col" role="columnheader">Model and effort</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">Builders</th><td role="cell" data-label="Agent files"><code>fullstack-engineer</code>, <code>backend-data-engineer</code>, <code>frontend-engineer</code>, <code>ux-interaction-designer</code>, <code>information-architect</code>, <code>devx-engineer</code>, <code>devops-release-engineer</code> and <code>documentation-architect</code></td><td role="cell" data-label="Tools">Read, Edit, Write, Bash, Grep, Glob, Skill</td><td role="cell" data-label="Model and effort">sonnet, with medium or high effort</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Reviewers</th><td role="cell" data-label="Agent files"><code>security-red</code>, <code>trust-safety-architect</code>, <code>qa-test-lead</code> and <code>tech-lead-architect</code>, the architect</td><td role="cell" data-label="Tools">Read, Grep, Glob, Bash, Skill</td><td role="cell" data-label="Model and effort">opus, with high or xhigh effort</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">The defender</th><td role="cell" data-label="Agent files"><code>security-blue</code></td><td role="cell" data-label="Tools">The builder tools, and WebFetch</td><td role="cell" data-label="Model and effort">opus, with high effort</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">The planner</th><td role="cell" data-label="Agent files"><code>sprint-architect</code></td><td role="cell" data-label="Tools">Read, Grep, Glob, Skill</td><td role="cell" data-label="Model and effort">opus, with high effort</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">The verifier</th><td role="cell" data-label="Agent files"><code>verifier</code></td><td role="cell" data-label="Tools">Read, Grep, Glob, Bash, Skill</td><td role="cell" data-label="Model and effort">opus, with xhigh effort</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Skill makers</th><td role="cell" data-label="Agent files"><code>skill-author</code> and <code>skill-scout</code></td><td role="cell" data-label="Tools">The author has the builder tools. The scout has WebSearch, WebFetch and Read.</td><td role="cell" data-label="Model and effort">sonnet, with medium effort</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Each agent has only the tools that its role needs. A reviewer has no Edit tool and no Write tool. Setup copies the agent files that you choose into <code>.claude/agents/</code>. The plugin offers all of them as <code>eidolon:NAME</code> with no copy. A worker may start helpers of its own when its brief says so and Claude Code allows it.</p>
+          <figure class="exhibit reveal">
+            <figcaption><span class="label">Exhibit B</span> The header of <code>agents/verifier.md</code>, word for word</figcaption>
+            <pre class="soft"><code>---
+# Generated by scripts/emit-agents.mjs from references/personas/verifier.md. Edit the persona, then regenerate.
+name: verifier
+description: "Dispatch after build and review with only the diff, the spec and the rubric, to re-derive pass or fail and confirm it with a second independent signal."
+tools: Read, Grep, Glob, Bash, Skill
+model: opus
+effort: xhigh
+---</code></pre>
+          </figure>
+          <h3 id="models">A model tier for every dispatch</h3>
           <div class="table stack">
             <table role="table">
               <caption>The four tiers, with model and effort</caption>
@@ -125,99 +215,159 @@
                 <tr role="row"><th scope="col" role="columnheader">Tier</th><th scope="col" role="columnheader">Model</th><th scope="col" role="columnheader">Effort</th><th scope="col" role="columnheader">Used for</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><th scope="row" role="rowheader">Driver chair</th><td role="cell" data-label="Model">fable, opus</td><td role="cell" data-label="Effort">xhigh</td><td role="cell" data-label="Used for">Conducting, synthesis, merging, hook edits, planning a swarm</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Premium judgment</th><td role="cell" data-label="Model">opus</td><td role="cell" data-label="Effort">high, xhigh</td><td role="cell" data-label="Used for">Security and trust review, architecture, a failed leg</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Workhorse</th><td role="cell" data-label="Model">sonnet</td><td role="cell" data-label="Effort">medium, high</td><td role="cell" data-label="Used for">Building, focused review, research, tests</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Driver chair</th><td role="cell" data-label="Model">fable, opus</td><td role="cell" data-label="Effort">The setting of the session. You choose it.</td><td role="cell" data-label="Used for">Conducting, synthesis, merging, guard edits</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Premium judgment</th><td role="cell" data-label="Model">opus</td><td role="cell" data-label="Effort">high, xhigh</td><td role="cell" data-label="Used for">Security and trust review, verification, code review, architecture, a failed item that a re-plan moves up</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Workhorse</th><td role="cell" data-label="Model">sonnet</td><td role="cell" data-label="Effort">medium, high</td><td role="cell" data-label="Used for">Build chains, research, tests, a narrow check of one file</td></tr>
                 <tr role="row"><th scope="row" role="rowheader">Fast mechanical</th><td role="cell" data-label="Model">haiku</td><td role="cell" data-label="Effort">low, medium</td><td role="cell" data-label="Used for">Small low-risk edits, inventories, reformatting</td></tr>
               </tbody>
             </table>
           </div>
-          <p>The session never dispatches a worker at its own tier. A brief can lower the tier of a worker. It never raises the tier above the agent file. A failed leg moves one tier up before the conductor makes a new plan. Risk picks the tier, not the number of files. A dispatch that names no tier gets a question from the dispatch gate.</p>
-          <figure class="pullquote">
-            <blockquote><p>the session is the most expensive seat, so it conducts and judges while cheaper tiers do the volume</p></blockquote>
-            <figcaption>From <cite>references/conductor-standard.md</cite>, the eidolon repository</figcaption>
-          </figure>
+          <p>The model and the effort of a worker come from its agent file, and the wave plan states them for each item. A brief can lower the tier of a worker. It never raises the tier above the agent file. A re-plan can move a failed item one tier up. Eidolon names a model by its alias only. An alias means the current model of its kind. With the guard pack wired, a dispatch that names no tier gets a note and not a question.</p>
         </div>
       </section>
 
       <section class="chapter split" id="waves" aria-labelledby="waves-h">
         <header class="chapter-head">
-          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="19"/><circle cx="32" cy="34" r="23" stroke-dasharray="1.5 4.5"/><path d="M32 22v12l8 5"/><circle cx="32" cy="34" r="1.6"/><path d="M32 11V6"/><path d="M27 6h10"/></g></svg>
-          <div><span class="kicker">Chapter <span class="num">4</span></span><h2 id="waves-h">A wave plan before a swarm</h2></div>
+          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M10 56h44"/><path d="M14 56V27a10 10 0 0 1 20 0v29"/><path d="M30 56V27a10 10 0 0 1 20 0v29" opacity=".6"/><circle cx="29" cy="40" r="1.4"/><circle cx="45" cy="40" r="1.4"/></g></svg>
+          <div><span class="kicker">Chapter <span class="num">5</span></span><h2 id="waves-h">The wave plan</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">Before the first agent that can write goes out, the conductor writes <code>.claude/waves/&lt;date&gt;-&lt;slug&gt;.md</code>. The plan names the result that the wave is for. It records a read-only inventory of what is really there. Then it lists the work items. Each item has these parts:</p>
+          <p class="initial">For standard and high-risk work, the conductor writes the wave plan before it starts the first agents in parallel. A plan that comes after is only a log. Trivial work needs none. The file is <code>.claude/waves/&lt;date&gt;-&lt;slug&gt;.md</code>.</p>
+          <p>The plan holds these parts:</p>
           <ul>
-            <li>its own write folder</li>
-            <li>its dependencies</li>
-            <li>its model and effort</li>
-            <li>a done-check</li>
+            <li>the outcome signal, which is the one thing to observe that shows the work did what it exists for</li>
+            <li>a read-only inventory of what is really there</li>
+            <li>the work items, each with an id, a goal, a write root, exclusions, dependencies, a persona, a model and effort, a done-check and a budget</li>
+            <li>the count of agent runs, written as arithmetic</li>
+            <li>the stops of this build</li>
           </ul>
-          <p>The plan states the budget as arithmetic. It names the points where you decide. With no plan newer than the session start, the dispatch gate asks.</p>
+          <p>The write roots of items that run side by side never overlap. Items whose roots overlap run in order as one chain.</p>
+          <p>Eidolon writes the count of agent runs as arithmetic. It has five terms:</p>
+          <ul>
+            <li>the steps</li>
+            <li>one gate</li>
+            <li>the lenses</li>
+            <li>one architect</li>
+            <li>one verifier</li>
+          </ul>
+          <p>Each fix round adds at most three more runs. Eidolon states the count before launch. It rises only with your yes. A resumed session reuses a plan that still matches the tree.</p>
         </div>
       </section>
 
       <section class="chapter split" id="brief" aria-labelledby="brief-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16c8.5-4.5 17-4.5 25 2 8-6.5 16.5-6.5 25-2v33c-8.5-4.5-17-4.5-25 2-8-6.5-16.5-6.5-25-2z"/><path d="M32 18v33"/><path d="M13 25c5-2 10-2 14 0M13 31c5-2 10-2 14 0M13 37c5-2 10-2 14 0"/></g><g class="v-seal" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="38" r="6.5"/><path d="M41.5 43.5L40 51l5-2.5 5 2.5-1.5-7.5"/></g></svg>
-          <div><span class="kicker">Chapter <span class="num">5</span></span><h2 id="brief-h">The brief</h2></div>
+          <div><span class="kicker">Chapter <span class="num">6</span></span><h2 id="brief-h">The brief</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">Every agent starts from a brief. Each brief has the same parts:</p>
+          <p class="initial">Every agent starts from a brief, because a worker sees none of the conversation. A brief stands alone. It has these lines, in this order:</p>
           <ul>
-            <li>the goal in one sentence</li>
-            <li>the seated persona</li>
-            <li>the files it may touch, and what it must not touch</li>
-            <li>the done-check</li>
-            <li>its budget, and its model and effort</li>
-            <li>a short prior of three to five hits from memory and the fix log</li>
+            <li>Persona: the role that the agent takes.</li>
+            <li>Goal: the outcome that the item makes true, in one sentence.</li>
+            <li>Plan: the wave plan file and the item id.</li>
+            <li>Scope: the write root, which is the files that the agent may change.</li>
+            <li>Do not touch: the exclusions, and the write roots of the other items.</li>
+            <li>Budget: the turns or tokens that the agent may spend.</li>
+            <li>Return: what to send back.</li>
+            <li>Done-check: the command or the observation that proves the goal.</li>
           </ul>
           <p>A brief for an agent that can write must carry the check on a line of its own:</p>
           <pre><code>Done-check: npm test exits 0</code></pre>
-          <p>The line has to stand alone. In the live test on 2026-10-13, the gate refused the first dispatch. Its done-check sat inside a sentence.</p>
-          <p>The agent returns one to two thousand tokens, in this order:</p>
+          <p>A line that only says none, n/a or tbd is not a done-check. In parallel chains the done-check runs the tests of that item only. The shared suite stays red until every chain ends. The gate runs the whole suite.</p>
+          <p>The agent returns seven fields, with the summary first:</p>
           <ol>
-            <li>the result</li>
-            <li>the evidence</li>
-            <li>the paths it changed</li>
-            <li>what it did not do, and why</li>
-            <li>the cause, falsifier and evidence for its main claim</li>
+            <li>summary</li>
+            <li>files_changed</li>
+            <li>tests_written</li>
+            <li>red_then_green</li>
+            <li>evidence</li>
+            <li>not_done</li>
+            <li>central_claim, with its cause, its falsifier and its evidence</li>
           </ol>
+          <div class="with-note">
+            <p>A brief may also carry three to five short notes from the project memory and its fix log. They save a worker from a search that someone already made. With the guard pack wired, the dispatch gate asks when a write-capable brief has no Done-check line. In the live test on 2026-10-13, the gate refused the first dispatch because its done-check sat inside a sentence.</p>
+            <aside class="note" aria-label="What a done-check does not show">
+              <span class="label">What this does not do</span>
+              <p>A report that names evidence shows that the report names something real. It does not show that the done-check passed. The conductor checks that by state.</p>
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section class="chapter split" id="log" aria-labelledby="log-h">
+      <section class="chapter split" id="lenses" aria-labelledby="lenses-h">
         <header class="chapter-head">
-          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="7" r="2.5"/><path d="M24 17c0-5 3.5-7.5 8-7.5s8 2.5 8 7.5"/><path d="M20 18h24l4 6H16z"/><path d="M18 26h28l-3 26H21z"/><path d="M23 30h18l-2 18H25z" opacity=".55"/><path d="M20 56h24"/></g><path class="v-flame" d="M32 33c3.5 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 1.5-5 5-9z"/></svg>
-          <div><span class="kicker">Chapter <span class="num">6</span></span><h2 id="log-h">The dispatch log and the worker hooks</h2></div>
+          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 57V25"/><path d="M55 57V25"/><path d="M9 25c7-11 39-11 46 0"/><path d="M18 57V21M25.5 57V18.5M32 57V17.5M38.5 57V18.5M46 57V21"/><path d="M9 39h46"/><path d="M5 57h54"/></g><circle class="v-glow" cx="32" cy="9" r="3"/></svg>
+          <div><span class="kicker">Chapter <span class="num">7</span></span><h2 id="lenses-h">Review lenses and one table</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">The dispatch gate appends every dispatch that it does not block to <code>.claude/.dispatch-log.jsonl</code>. Each line holds these fields:</p>
-          <ul>
-            <li>the time and the session</li>
-            <li>the agent type, tier and effort</li>
-            <li>the persona and the write folders</li>
-            <li>a SHA-256 hash of the prompt</li>
-          </ul>
-          <p>A log failure never stops the dispatch.</p>
+          <p class="initial">At the review stage, the lenses of the tier read the change in parallel. A lens is one persona that checks for one kind of problem. At high risk, each lens first catches a planted defect. This is a fire drill. It proves that the lens works on this code. At trivial and standard, no fire drill runs.</p>
+          <dl class="facts">
+            <div><dt>Engineering</dt><dd>Builds. The test of each item must fail before the change and pass after it. A test that passes against nothing guards nothing.</dd></div>
+            <div><dt>Code review</dt><dd>Checks whether the suite guards the new behavior. A change of behavior must turn a test red.</dd></div>
+            <div><dt>Trust and safety</dt><dd>Checks harm and abuse. It also checks privacy, accessibility and fairness. The standards are GDPR, CCPA and WCAG 2.2 AA.</dd></div>
+            <div><dt>Security</dt><dd>Red finds and blue hardens. Each issue closes only when a check on a second signal verifies its fix.</dd></div>
+            <div><dt>Ship and upload</dt><dd>Runs only when the change deploys. It asks the deploy-readiness questions. A staged secret blocks the ship. So does an absent environment variable.</dd></div>
+          </dl>
+          <p>Each lens returns three things: a score from 0 to 1, a pass or fail, and evidence. The score is the share of its coverage manifest that has evidence. It is not a pass mark. One blocker fails the lens whatever the score. A lens changes nothing. Claude Code enforces this for a lens whose agent file has no Edit tool and no Write tool. The file of <code>security-blue</code> keeps both for its role as fixer, so for that lens the prompt holds it.</p>
+          <h3 id="table">One table of findings</h3>
+          <p>The architect reads all findings in one pass and writes one disposition table. Each row has a proposed answer, and the answer is one of five:<ul><li>fixed</li><li>fix-now</li><li>accept-with-reason</li><li>escalate-to-human</li><li>bypass</li></ul>You see the table once, at the final review. You decide only the rows that need a human call. The architect may propose a bypass for some rows. When it does so for more than half of four or more findings, the table says so first and asks why.</p>
+          <p>A fix-now row that adds behavior which the spec does not state is a spec change. It goes back for spec approval first. Otherwise the cold verifier fails the change against the spec as written.</p>
+        </div>
+      </section>
+
+      <section class="chapter split" id="fixes" aria-labelledby="fixes-h">
+        <header class="chapter-head">
+          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="19"/><circle cx="32" cy="34" r="23" stroke-dasharray="1.5 4.5"/><path d="M32 22v12l8 5"/><circle cx="32" cy="34" r="1.6"/><path d="M32 11V6"/><path d="M27 6h10"/></g></svg>
+          <div><span class="kicker">Chapter <span class="num">8</span></span><h2 id="fixes-h">The bounded fix loop</h2></div>
+        </header>
+        <div class="chapter-body">
+          <p class="initial">The fix loop has a fixed limit. A red gate or a set of must-fix findings gets at most two fix rounds for one plan. Eidolon counts the rounds across the gate, the lenses and the verify.</p>
+          <ol>
+            <li>One agent fixes the must-fix findings.</li>
+            <li>The gate runs again.</li>
+            <li>A separate agent checks the fixes.</li>
+          </ol>
+          <p>A third red means that the plan was wrong. The conductor takes the part that fails back through the plan stage, and it never fixes it a third time. A re-plan that also ends red ends the build red. Its open findings go to you, and nothing ships.</p>
+          <figure class="pullquote">
+            <blockquote><p>a loop with no evaluator, no stop condition and no budget is a runaway, not automation</p></blockquote>
+            <figcaption>From <cite>references/engineering-principles.md</cite>, the eidolon repository</figcaption>
+          </figure>
+          <p>The executor runs the two rounds. A fix-now row that appears after the script returns runs by direct dispatch, as on Path B.</p>
+        </div>
+      </section>
+
+      <section class="chapter split" id="verify" aria-labelledby="verify-h">
+        <header class="chapter-head">
+          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="7" r="2.5"/><path d="M24 17c0-5 3.5-7.5 8-7.5s8 2.5 8 7.5"/><path d="M20 18h24l4 6H16z"/><path d="M18 26h28l-3 26H21z"/><path d="M23 30h18l-2 18H25z" opacity=".55"/><path d="M20 56h24"/></g><path class="v-flame" d="M32 33c3.5 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 1.5-5 5-9z"/></svg>
+          <div><span class="kicker">Chapter <span class="num">9</span></span><h2 id="verify-h">The cold verify and the close</h2></div>
+        </header>
+        <div class="chapter-body">
+          <p class="initial">The verifier is a fresh agent. It gets one folder, the packet: the diff, the spec and the rubric. The script <code>scripts/verify-packet.mjs</code> assembles it under <code>.claude/waves/&lt;date&gt;-&lt;slug&gt;-packet/</code>. Workers neither stage nor commit, so a new file is in no diff. The packet lists every new file too.</p>
+          <p>The verifier cannot share the reasoning of the build, so it works out pass or red on its own. It marks each line of the rubric, and it needs a second independent signal before it passes a claim. It writes no file. It returns the verdict, and the conductor saves it in the packet as <code>verdict.md</code>. At high risk, the plan may send the verify to a separate session.</p>
           <div class="with-note">
-            <p>When a worker starts, the SubagentStart hook hands it its lane. It also hands over a summary of the brief contract and the line of the worker from the log. When the worker stops, the SubagentStop hook looks for evidence in its last message. Evidence is a quoted span, an <code>Evidence:</code> line or a path that exists. With no evidence, the hook sends the worker back once with the reason.</p>
-            <aside class="note" aria-label="What the stop check does not show">
+            <p>On the first real run of the executor, the verifier returned red on two items. Four lenses and the fix checker passed both. Both were defects against the spec as written. The record of that run adds a caution. Read a red as a result, and do not obey it blindly.</p>
+            <aside class="note" aria-label="What the verify does not do">
               <span class="label">What this does not do</span>
-              <p>The stop check shows that the report names something real. It does not show that the done-check passed. The conductor still checks that.</p>
+              <p>The verify does not replace the lenses. The lenses found problems that the rubric does not ask about.</p>
             </aside>
           </div>
-          <figure class="pullquote">
-            <blockquote><p>a report is what an agent claims; state is what is true on disk</p></blockquote>
-            <figcaption>From <cite>references/conductor-standard.md</cite>, the eidolon repository</figcaption>
-          </figure>
+          <h3 id="close">The close and the record</h3>
+          <p>At the close stage, the conductor merges any branch of a worker and runs the gate itself. Then it makes the one commit of record. It also writes the decision record, <code>docs/decisions/&lt;date&gt;-&lt;slug&gt;.md</code>. The record names what the build made, the table with your answers, the verdict and the rollback point.</p>
+          <p>The state of a build lives in files, so a resumed session, a reviewer and the cold verifier read the same thing:</p>
+          <ul>
+            <li>the spec, <code>docs/spec/&lt;date&gt;-&lt;slug&gt;.md</code></li>
+            <li>the wave plan and its args file, in <code>.claude/waves/</code></li>
+            <li>the findings, <code>.claude/waves/&lt;date&gt;-&lt;slug&gt;-findings.md</code></li>
+            <li>the packet, <code>.claude/waves/&lt;date&gt;-&lt;slug&gt;-packet/</code></li>
+            <li>the decision record, in <code>docs/decisions/</code></li>
+          </ul>
         </div>
       </section>
 
       <section class="chapter split" id="causal" aria-labelledby="causal-h">
         <header class="chapter-head">
-          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 57V25"/><path d="M55 57V25"/><path d="M9 25c7-11 39-11 46 0"/><path d="M18 57V21M25.5 57V18.5M32 57V17.5M38.5 57V18.5M46 57V21"/><path d="M9 39h46"/><path d="M5 57h54"/></g><circle class="v-glow" cx="32" cy="9" r="3"/></svg>
-          <div><span class="kicker">Chapter <span class="num">7</span></span><h2 id="causal-h">Causal logic as a persona rail</h2></div>
+          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M10 56h44"/><path d="M14 56V27a10 10 0 0 1 20 0v29"/><path d="M30 56V27a10 10 0 0 1 20 0v29" opacity=".6"/><circle cx="29" cy="40" r="1.4"/><circle cx="45" cy="40" r="1.4"/></g></svg>
+          <div><span class="kicker">Chapter <span class="num">10</span></span><h2 id="causal-h">Causal logic as a persona rail</h2></div>
         </header>
         <div class="chapter-body">
           <p class="initial">Every persona states each claim as a chain. The conductor does too. The chain has four links:</p>
@@ -238,43 +388,21 @@
         </div>
       </section>
 
-      <section class="chapter split" id="swarms" aria-labelledby="swarms-h">
-        <header class="chapter-head">
-          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M10 56h44"/><path d="M14 56V27a10 10 0 0 1 20 0v29"/><path d="M30 56V27a10 10 0 0 1 20 0v29" opacity=".6"/><circle cx="29" cy="40" r="1.4"/><circle cx="45" cy="40" r="1.4"/></g></svg>
-          <div><span class="kicker">Chapter <span class="num">8</span></span><h2 id="swarms-h">Review swarms</h2></div>
-        </header>
-        <div class="chapter-body">
-          <p class="initial">Personas staff each swarm. Each swarm must show that its own check can fail. Only then does its pass count.</p>
-          <dl class="facts">
-            <div><dt>Engineering</dt><dd>Builds. Each task's test must fail before the change and pass after it. A test that passes against nothing halts the run.</dd></div>
-            <div><dt>Code review</dt><dd>Simplifies and keeps the behavior the same. The suite passes the same way before and after. A planted behavior change must make a test fail first.</dd></div>
-            <div><dt>Trust and safety</dt><dd>Checks harm and abuse. It also checks privacy, accessibility and fairness. The standards are GDPR, CCPA and WCAG 2.2 AA. The swarm must catch a seeded line that logs personal data.</dd></div>
-            <div><dt>Security</dt><dd>Red finds and blue hardens. Each issue closes only when a check verifies its fix.</dd></div>
-            <div><dt>Ship and upload</dt><dd>Runs a deploy-readiness interview. A seeded staged secret must block the ship. So must a seeded environment variable that is absent.</dd></div>
-          </dl>
-          <p>Each review lens returns three things: a score from 0 to 1, a pass or fail, and evidence. The score is the share of its checklist that has evidence. It is not a pass mark. One blocker fails the lens whatever the score.</p>
-        </div>
-      </section>
-
       <section class="chapter split" id="principles" aria-labelledby="principles-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 56h48"/><path d="M13 56V28l19-15 19 15v28"/><path d="M23 56V41a9 9 0 0 1 18 0v15"/><path d="M42 21v-9h5v13"/></g><path class="v-flame" d="M32 54c-4.5-2.5-5-7 0-12 1 3.5 4 4 4 7.5 0 2.5-1.5 4-4 4.5z"/></svg>
-          <div><span class="kicker">Chapter <span class="num">9</span></span><h2 id="principles-h">The engineering principles</h2></div>
+          <div><span class="kicker">Chapter <span class="num">11</span></span><h2 id="principles-h">The engineering principles</h2></div>
         </header>
         <div class="chapter-body">
           <p class="initial">These principles come from the published guidance of Anthropic for engineers, and from the Claude Code docs.</p>
           <h3>Workflows before agents</h3>
-          <p>Use the simplest pattern that solves the task. One call with retrieval beats a chain. A chain beats a swarm. A new agent, loop or index has to name the failure it removes.</p>
+          <p>Use the simplest pattern that solves the task. One call with retrieval beats a chain. A chain beats a swarm. A new agent, loop or index has to name the failure it removes. Work directly when the task is small. Fan out when parallel work, isolation or an independent check adds evidence.</p>
           <h3>Bounded loops</h3>
           <p>No loop runs without a check that ends it and a stop condition. It also needs a cap on turns, time or tries. Each pass reads real output, such as a test exit code or a diff. It does not read its own claim. State goes to disk each pass, so a restart resumes.</p>
-          <figure class="pullquote">
-            <blockquote><p>a loop with no evaluator, no stop condition and no budget is a runaway, not automation</p></blockquote>
-            <figcaption>From <cite>references/engineering-principles.md</cite>, the eidolon repository</figcaption>
-          </figure>
           <h3>Retrieval</h3>
-          <p>Fetch what a step needs when it needs it. Keep paths, not file bodies. A corpus under about 200,000 tokens goes into context whole with a prompt cache. It gets no index.</p>
+          <p>Fetch what a step needs when it needs it. Keep paths, not file bodies. A corpus that fits in context goes in whole, with a prompt cache. It gets no index.</p>
           <h3>DAG waves</h3>
-          <p>Write each wave as a dependency graph. Each node gets its own write folders. Independent nodes start together. Use one agent for a lookup. Use three to five agents in parallel for research. Resume from the failed node, not from the start.</p>
+          <p>Write each wave as a dependency graph. Each node gets its own write folders. Independent nodes start together. Use one agent for a simple lookup. Use several only where the work divides into separate parts. Resume from the failed node, not from the start.</p>
           <h3>Graphs</h3>
           <p>Ask a code graph a structure question ("what calls this?") before you read files to answer it. The graph tools are optional. Without one, setup falls back to search and read.</p>
           <h3>Context</h3>
@@ -292,7 +420,8 @@
         <h2>Colophon</h2>
         <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
-        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.1.2/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.1.2/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>New to the words? The <a href="glossary.html">Glossary</a> explains each term in plain language.</p>
       </div>
     </div>
   </footer>
