@@ -16,7 +16,7 @@
   <header class="masthead">
     <div class="mast-inner">
       <p class="brand"><a href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg><span>Eidolon</span></a></p>
-      <p class="dateline">v0.1.3, October 2026</p>
+      <p class="dateline">v0.2.0, December 2026</p>
       <nav class="site-nav" aria-label="Site">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -42,7 +42,7 @@
           <p class="kicker">On safety, or the keeper of the gates</p>
           <h1>Your safety rules, and the guard pack</h1>
           <p class="dek">How setup offers rules in plain words, what the opt-in pack checks and costs, and the written list of what it cannot see.</p>
-          <p class="lead">Eidolon wires no hooks of its own. Setup offers a few safety rules in plain words and writes the ones you pick. An example guard pack is there if you want more. Every hook and rule is a lexical check on one tool call. It is defense in depth, never a sandbox, and the <a href="#gaps">known gaps</a> list what it cannot see.</p>
+          <p class="lead">Eidolon wires no hooks of its own. Setup offers a few safety rules in plain words and writes the ones you pick. An example guard pack is there if you want more; it is frozen at 0.2.0, so it keeps working and gets no new checks. Every hook and rule is a lexical check on one tool call. It is defense in depth, never a sandbox, and the <a href="#gaps">known gaps</a> list what it cannot see. For isolation, use the sandbox mode of Claude Code or a container, permission rules and git.</p>
         </div>
         <div class="emblem"><svg class="orrery" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="200" cy="200" r="194" stroke-width="1" stroke-dasharray="1 9"/><circle cx="200" cy="200" r="176" stroke-width=".75" opacity=".7"/><circle cx="200" cy="200" r="150" stroke-width="1" stroke-dasharray="10 8" opacity=".45"/></g><g fill="currentColor"><circle cx="200" cy="24" r="4"/><circle cx="352" cy="288" r="3"/><circle cx="62" cy="310" r="2.5"/></g></svg><svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="32" r="10"/><circle cx="19" cy="32" r="4"/><path d="M29 32h27"/><path d="M48 32v8M54 32v6M40 32v5"/></g></svg></div>
       </div>
@@ -195,6 +195,7 @@
         </header>
         <div class="chapter-body">
           <p class="initial">The folder <code>hooks/</code> holds an example guard pack for Claude Code. Nothing wires it by default. It is strict, and it costs time on every tool call, so you add it on purpose. For a few rules of your own, the tools in the last chapter are lighter.</p>
+          <p>The pack is frozen at 0.2.0. It judges commands from their text. Every review of it found spellings that slip past that reading. A security scan in December 2026 found 95, and we fixed all 95. It keeps working for a person who wires it, and it gets no new checks. A spelling found later goes on the <a href="#gaps">list of known gaps</a> instead of being fixed.</p>
           <dl class="facts">
             <div><dt>What it holds</dt><dd>Six hook handlers, a deny floor of 24 permission rules and a policy manifest at <code>.eidolon/policy-manifest.json</code> that records what it wired.</dd></div>
             <div><dt>How to add it</dt><dd>In the project, run <code>npx eidolon-hearth . --guards</code>. In a checkout of the skill, run <code>node scripts/install.mjs --project PATH --guards</code>. Both show a preview first. The preview ends with a line that applies exactly that plan, with its digest.</dd></div>
@@ -240,7 +241,7 @@
               </tbody>
             </table>
           </div>
-          <p>The file <a href="https://github.com/eidolonofficial/eidolon/blob/v0.1.3/hooks/README.md">hooks/README.md</a> lists every check in order, with its verdict.</p>
+          <p>The file <a href="https://github.com/eidolonofficial/eidolon/blob/v0.2.0/hooks/README.md">hooks/README.md</a> lists every check in order, with its verdict.</p>
           <h3 id="lanes">Write lanes</h3>
           <p>A worker that can write anywhere can undo the controller's gates. So each worker gets a lane in <code>.claude/agent-scopes.json</code>. The lane names the folders the worker may read and write. The hooks block a worker's Write, Edit or shell write outside its lane. They also block any worker write outside the project, but they allow scratch files in the system temp folder. A reviewer gets an empty write list. A worker with no entry has no lane. The controller is your main session, and it never has a lane. Without the pack there is no lane file, and the write root in the brief is the rule.</p>
           <h3 id="dispatch">The dispatch gate</h3>
@@ -312,7 +313,7 @@
             <blockquote><p>a guard that claims more than it does is worse than none; this is the honest list</p></blockquote>
             <figcaption>From <cite>hooks/README.md</cite>, the eidolon repository</figcaption>
           </figure>
-          <p class="initial">These are the shapes the checks and the deny floor do not cover, as of v0.1.3. Review rounds 5 and 6 closed the earlier list. Scripts named on a command line are now read and judged. So are <code>node -e</code> and <code>python -c</code> bodies. Git aliases are expanded. Subshells are scoped. Encoded PowerShell commands are decoded. Archive escapes, hard links onto records and <code>GIT_DIR</code> prefixes block.</p>
+          <p class="initial">These are the shapes the checks and the deny floor do not cover, as of v0.2.0. The pack is frozen at this release, so a spelling found later is added here, not fixed. The security scan of December 2026 found 95 issues, and all are fixed. The list below is what remains.</p>
           <ul>
             <li>A script named on the command line is read once, one level deep, and judged by what it says. A path the script builds at run time is not resolved, so such a script asks you instead of blocking. A module the script imports, a script it runs, a file it writes and then runs, and the test files that <code>node --test</code> runs are not read. The scan is lexical. A call spelled in a way the patterns miss passes.</li>
             <li>A script outside the project folder is not read. A worker with a lane is asked about it. The controller is not.</li>
@@ -323,10 +324,28 @@
             <li>A variable set in an earlier tool call is not tracked. <code>GIT_DIR</code> exported in one call and git run in the next is not seen.</li>
             <li>The hooks are not an operating system sandbox. Pair them with Claude Code's permission rules and its sandbox mode. What a program does after it starts is seen only through the scan of its source.</li>
             <li>A hook script that is missing, or that crashes with exit code 1, does not block the call on Claude Code before 2.1.295. The installer writes <code>onFailure: block</code> on every hook entry, and 2.1.295 or newer honors it. Version 2.1.206 accepts the key and still fails open.</li>
-          </ul>
-          <h3 id="newer-gaps">Gaps that the README lists since</h3>
-          <p>A person compared the list above with the hooks README at that tag. The README lists more now. These items come from the README as it stands today, and no one has yet compared the two lists.</p>
-          <ul>
+            <li>A PowerShell comma array, such as <code>Remove-Item -Recurse src,docs</code>, passes with no verdict.</li>
+            <li>A PowerShell script block that a pipe feeds passes with no verdict.</li>
+            <li>A <code>$( )</code> inside an unquoted heredoc body passes. So does one inside a PowerShell <code>@" "@</code> here-string.</li>
+            <li>The lifecycle scripts of <code>npm install</code> and <code>npm ci</code> are not read.</li>
+            <li><code>xargs</code> that feeds git passes, and so does <code>uv run</code>.</li>
+            <li><code>HOME</code> set by <code>read</code> or <code>printf -v</code> before git passes. Git then reads the config in that folder.</li>
+            <li>Text that git stores and that the same command then runs passes.</li>
+            <li>A <code>cd</code> inside a <code>{ }</code> group in a pipe is read as a move of the shell. Bash runs that group in a subshell.</li>
+            <li>A substitution in a piped command reads the pipe, and the guard does not see that.</li>
+            <li><code>git checkout -</code>, <code>git switch -</code> and <code>git rebase -</code> pass when the previous branch changes a hook.</li>
+            <li>For a worker, a substitution or a variable inside a git word passes the seat check.</li>
+            <li>In PowerShell next to git, a write to the environment passes through an alias of <code>New-PSDrive</code>. It also passes through <code>SetEnvironmentVariable</code> called by <code>.Invoke</code>.</li>
+            <li>Some spellings ask where a block was meant. A PowerShell <code>if</code>, <code>foreach</code> or <code>try</code> block is one.</li>
+            <li><code>poetry run</code> and <code>pipenv run</code> of a delete ask. So does a nested substitution after a protected name.</li>
+            <li>For a worker with a lane, git inside a <code>bash -c</code> body only asks. The lane does not read that body.</li>
+            <li>The guard does not follow a <code>core.worktree</code> stored in the repository config.</li>
+            <li>It does not follow <code>--exec-path</code> or <code>GIT_EXEC_PATH</code>, and it does not read aliases from the system config.</li>
+            <li><code>python -m</code> is read from the working folder only.</li>
+            <li>A yarn option that takes a value and that the parser does not know can move the script name.</li>
+            <li>An outside write through a chain of file links whose middle link has a protected name is judged by its first and last names only. A parent of a protected folder among the operands of an unmodeled tool counts only when an argument names a delete or move.</li>
+            <li>A share, bind mount or mapped drive whose target is a folder inside the project, and that the system cannot resolve, reads as outside the project.</li>
+            <li>A command with some 25,000 operands, or some 20,000 unquoted brace groups, runs past the 20 second hook timeout. On Claude Code 2.1.295 or newer the call is then blocked.</li>
             <li>The guard judges a script by its literal targets when every file call has a literal target. It does not judge a protected name elsewhere in such a script.</li>
             <li>The stop hook reads the last message of a worker and nothing else. A worker that hands its report back through a handback tool leaves only its final text there. A report with evidence can then read as bare and cost one send-back. A second bare report passes. A worker with no agent id is never sent back.</li>
             <li>The host documentation says that the key <code>onFailure</code> has no effect on the SubagentStop hook.</li>
@@ -367,7 +386,7 @@
           </figure>
           <p>Before v0.1.0, the hooks went through three review rounds and the installer through two, with the findings fixed test first. Each of those rounds replayed the previous round's payloads and 60 ordinary developer commands, so a fix that blocked normal work showed up. The <a href="release.html#rounds">release page</a> has their counts.</p>
           <p>Rounds 5 and 6 followed for v0.1.1. Round 5 was a review by execution, and round 6 fixed what round 5 had over-blocked. The changelog and one fix record describe the two rounds, and neither counts findings by severity.</p>
-          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.1.3/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every round, gate and live test of v0.1.0, and each open item with the check that settles it.</p>
+          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.2.0/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every round, gate and live test of v0.1.0, and each open item with the check that settles it.</p>
         </div>
       </section>
     </div>
@@ -379,7 +398,7 @@
         <h2>Colophon</h2>
         <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
-        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.1.2/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.1.2/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
         <p>New to the words? The <a href="glossary.html">Glossary</a> explains each term in plain language.</p>
       </div>
     </div>
