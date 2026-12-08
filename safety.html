@@ -16,7 +16,7 @@
   <header class="masthead">
     <div class="mast-inner">
       <p class="brand"><a href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg><span>Eidolon</span></a></p>
-      <p class="dateline">v0.3.0, December 2026</p>
+      <p class="dateline">v0.3.1, December 2026</p>
       <nav class="site-nav" aria-label="Site">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -224,7 +224,7 @@
             <div><dt>How it got into a project</dt><dd>Eidolon 0.1 wired it with every project install and did not ask. Eidolon 0.2 wired it only when you added <code>--guards</code>.</dd></div>
             <div><dt>Why it left</dt><dd>It judged commands from their text, and a variant that its patterns did not list passed. A security scan on 2026-12-01 found 95 issues, and 54 of them were in the parser. A probe on 2026-12-02 found about twenty more spellings that pass with no verdict. Each matched tool call cost one Node process of 100 to 260 ms. It was never a boundary.</dd></div>
             <div><dt>What 0.3 removed</dt><dd>The parser, every guard that read commands through it, the deny floor and the policy manifest. The installer lost <code>--guards</code>, <code>--unwire</code> and <code>--work-type</code>, and it refuses each by name.</dd></div>
-            <div><dt>What 0.3 kept</dt><dd>The template hooks stay: session save and restore, seat surface, the three orient hooks, the post-commit memory sync, <code>starter-guard.mjs</code> and <code>trusted-exe.mjs</code>. The file <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/hooks/README.md">hooks/README.md</a> lists them and their limits.</dd></div>
+            <div><dt>What 0.3 kept</dt><dd>The template hooks stay: session save and restore, seat surface, the three orient hooks, the post-commit memory sync, <code>starter-guard.mjs</code> and <code>trusted-exe.mjs</code>. The file <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.1/hooks/README.md">hooks/README.md</a> lists them and their limits.</dd></div>
           </dl>
           <h3 id="after">What covers its work now</h3>
           <div class="table stack">
@@ -248,7 +248,7 @@
           <h3 id="wired">A project that still runs the pack</h3>
           <p>Each hook entry that the pack wrote carries <code>onFailure: block</code>. On Claude Code 2.1.295 or newer, a hook whose file is absent then blocks the call. If you replace the skill folder while those entries stay in the settings, every shell, write and agent call in that project is blocked.</p>
           <p>So the installer of Eidolon 0.3 checks first. It refuses a project that still runs the pack, and it refuses your home folder on the same ground. It writes nothing, and no option overrides the refusal. It lists each entry that it found and prints the commands of the 0.2 installer that take the wiring out. A person runs those commands in a terminal. Claude does not take out its own guards.</p>
-          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/docs/migrating-from-the-guard-pack.md">migration note</a> has every step. It also says what to do when a project already blocks its own calls. A project that Eidolon 0.2 installed without <code>--guards</code> has nothing to take out.</p>
+          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.1/docs/migrating-from-the-guard-pack.md">migration note</a> has every step. It also says what to do when a project already blocks its own calls. A project that Eidolon 0.2 installed without <code>--guards</code> has nothing to take out.</p>
           <figure class="exhibit reveal">
             <figcaption><span class="label">Exhibit C</span> One of the hook entries that the pack left in <code>.claude/settings.json</code></figcaption>
             <pre class="soft"><code>{"matcher": "Bash|PowerShell", "hooks": [{"type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/eidolon/hooks/guard-bash.mjs", "--project", "${CLAUDE_PROJECT_DIR}"], "timeout": 20, "onFailure": "block"}]}</code></pre>
@@ -266,7 +266,7 @@
             <blockquote><p>a guard that claims more than it does is worse than none</p></blockquote>
             <figcaption>From <cite>hooks/README.md</cite>, the eidolon repository</figcaption>
           </figure>
-          <p class="initial">These are the shapes that the rules and the template hooks of Eidolon 0.3 do not cover, as of v0.3.0. No hook checks a tool call unless you chose a rule for it, and no rule is a boundary. The first seven items are what each part of the old pack left open. The rest are limits of what stays.</p>
+          <p class="initial">These are the shapes that the rules and the template hooks of Eidolon 0.3 do not cover, as of v0.3.1. No hook checks a tool call unless you chose a rule for it, and no rule is a boundary. The first seven items are what each part of the old pack left open. The rest are limits of what stays.</p>
           <ul>
             <li>A permission rule matches the command as written. <code>git -C x push -f</code> passes a rule for <code>git push -f</code>. Branch protection on the remote covers a force push that slips past.</li>
             <li>Without a sandbox or a container, a command that removes an untracked file removes it for good. Git restores only what it tracks.</li>
@@ -282,7 +282,7 @@
             <li>A <code>Write(path)</code> rule matches nothing on a current host. Its <code>Edit(...)</code> twin is the one that acts.</li>
             <li>The sandbox does not run on native Windows. It wraps shell commands only. The file tools, the command hooks and the local MCP servers run outside it.</li>
             <li>The session, seat and orient hooks only advise, and they fail open. A hook that is missing, slow or failing never blocks a session start. The seat hook shows the seat and enforces nothing.</li>
-            <li>No one saw the starter guard, the session save and restore hooks and the seat hook run under a live Claude Code session in the Eidolon repository.</li>
+            <li>The starter guard, the session save and restore hooks and the seat hook ran in a headless Claude Code 2.1.335 session. Nobody saw an ask of the guard in an interactive session, a save at an automatic compaction, or the three orient hooks run live.</li>
           </ul>
         </div>
       </section>
@@ -316,7 +316,7 @@
           <p>Two checks on the repository stay in a test. The repository wires none of its own hooks, and no retired pack file comes back. No test of the hooks is skipped on any system, and every run quotes its skipped count.</p>
           <p>The review history below is about the pack. Before v0.1.0, its hooks went through three review rounds and the installer through two, with the findings fixed test first. Each of those rounds replayed the previous round's payloads and 60 ordinary developer commands, so a fix that blocked normal work showed up. The <a href="release.html#rounds">release page</a> has their counts.</p>
           <p>Rounds 5 and 6 followed for v0.1.1. Round 5 was a review by execution, and round 6 fixed what round 5 had over-blocked. The changelog and one fix record describe the two rounds, and neither counts findings by severity.</p>
-          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every round, gate and live test of v0.1.0, and each open item with the check that settles it.</p>
+          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.1/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every round, gate and live test of v0.1.0, and each open item with the check that settles it.</p>
         </div>
       </section>
     </div>
@@ -328,7 +328,7 @@
         <h2>Colophon</h2>
         <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
-        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.1/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.1/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
         <p>New to the words? The <a href="glossary.html">Glossary</a> explains each term in plain language.</p>
       </div>
     </div>

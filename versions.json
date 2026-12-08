@@ -1,18 +1,18 @@
 {
   "shown": "hearth",
   "hearth": {
-    "tag": "v0.3.0",
-    "commit": "0f5f786",
-    "date": "2026-12-07",
-    "zip": "Hearth-v0.3.0.zip",
-    "sha256": "6d2761412c782eba9fd1fbca0070ba833f724cec98286a202d88c4c2393bf640",
-    "tests": "57 pass, and 257 pass in the bundled eidolon suite"
+    "tag": "v0.3.1",
+    "commit": "da071c1",
+    "date": "2026-12-08",
+    "zip": "Hearth-v0.3.1.zip",
+    "sha256": "c6c1a7215166e7275d15ea07e65f111f263ca6128c6b77e858e54a7920b5c6ad",
+    "tests": "59 pass, and 257 pass in the bundled eidolon suite"
   },
   "eidolon": {
-    "tag": "v0.3.0",
-    "commit": "12f1ba6",
-    "date": "2026-12-07",
-    "tests": "315 pass, 0 fail"
+    "tag": "v0.3.1",
+    "commit": "54aee11",
+    "date": "2026-12-08",
+    "tests": "316 pass, 0 fail"
   },
   "setup": {
     "tag": "v0.3.0",
@@ -22,16 +22,19 @@
   },
   "npm": {
     "name": "eidolon-hearth",
-    "version": "0.3.0",
-    "date": "2026-12-07"
+    "version": "0.3.1",
+    "date": "2026-12-08"
   },
-  "gaps": "v0.3.0",
+  "gaps": "v0.3.1",
   "claudeCode": [
     "2.1.154",
     "2.1.206",
-    "2.1.295"
+    "2.1.295",
+    "2.1.335"
   ],
   "history": [
+    { "repo": "hearth", "tag": "v0.3.0", "commit": "0f5f786", "tests": "57 pass, and 257 pass in the bundled eidolon suite" },
+    { "repo": "eidolon", "tag": "v0.3.0", "commit": "12f1ba6", "tests": "315 pass, 0 fail" },
     { "repo": "hearth", "tag": "v0.2.0", "commit": "b1ccdff", "tests": "57 pass, and 660 pass with 2 skipped in the bundled eidolon suite" },
     { "repo": "eidolon", "tag": "v0.2.0", "commit": "52797b0", "tests": "662 pass, 0 fail" },
     { "repo": "setup", "tag": "v0.2.0", "commit": "d1f7a31", "tests": "16 pass, 0 fail" },
