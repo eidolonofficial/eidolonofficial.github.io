@@ -16,7 +16,7 @@
   <header class="masthead">
     <div class="mast-inner">
       <p class="brand"><a href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg><span>Eidolon</span></a></p>
-      <p class="dateline">v0.3.0, December 2026</p>
+      <p class="dateline">v0.3.1, December 2026</p>
       <nav class="site-nav" aria-label="Site">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
@@ -50,7 +50,7 @@
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="kicker"><span class="pip" aria-hidden="true"></span>Eidolon v0.3.0, a skill for Claude Code</p>
+            <p class="kicker"><span class="pip" aria-hidden="true"></span>Eidolon v0.3.1, a skill for Claude Code</p>
             <p class="tale">A <em>lantern</em> for the repository</p>
             <h1 id="hero-h">Spec-driven builds for Claude Code, with safety rules you choose</h1>
             <div class="pitch">
@@ -62,8 +62,8 @@
               <a class="btn btn-primary" href="#install"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M14 7l5 5-5 5"/></g></svg>Start with the quickstart</a>
               <a class="btn btn-quiet" href="https://github.com/eidolonofficial/eidolon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="7.5" r="2.2"/><path d="M6.5 7.7v8.6"/><path d="M17.5 9.7c0 4.3-6.6 3.4-10.2 6.8"/></g></svg>View on GitHub</a>
             </div>
-            <p class="fineprint">The zip is on the <a href="https://github.com/eidolonofficial/Hearth/releases/tag/v0.3.0">Hearth release page</a>. Its SHA-256 is in <a href="#ledger">the ledger</a>.</p>
-            <p class="fineprint">Three version numbers appear on these pages. Eidolon, the skill, is at v0.3.0. Setup, the second skill, is at v0.3.0. Hearth, the installer that ships both, is at v0.3.0. Each has its own repository and its own tags, so the numbers differ.</p>
+            <p class="fineprint">The zip is on the <a href="https://github.com/eidolonofficial/Hearth/releases/tag/v0.3.1">Hearth release page</a>. Its SHA-256 is in <a href="#ledger">the ledger</a>.</p>
+            <p class="fineprint">Three version numbers appear on these pages. Eidolon, the skill, is at v0.3.1. Setup, the second skill, is at v0.3.0. Hearth, the installer that ships both, is at v0.3.1. Each has its own repository and its own tags, so the numbers differ.</p>
           </div>
           <div class="hero-lantern">
             <div class="halo halo-outer" aria-hidden="true"></div>
@@ -134,7 +134,7 @@
             <h3 id="zip-h">No plugin? Use the zip</h3>
             <p class="label">Two starters that you double-click</p>
           </div>
-          <p><a href="https://github.com/eidolonofficial/Hearth/releases/download/v0.3.0/Hearth-v0.3.0.zip">Download Hearth v0.3.0</a> and unzip it. On Windows, double-click <code>Start Here.cmd</code>. On a Mac, open <code>macos/Welcome.command</code>. The starter copies the two skills into your Claude Code skills folder and writes nothing else. The <a href="#doors">zip chapter</a> has the details.</p>
+          <p><a href="https://github.com/eidolonofficial/Hearth/releases/download/v0.3.1/Hearth-v0.3.1.zip">Download Hearth v0.3.1</a> and unzip it. On Windows, double-click <code>Start Here.cmd</code>. On a Mac, open <code>macos/Welcome.command</code>. The starter copies the two skills into your Claude Code skills folder and writes nothing else. The <a href="#doors">zip chapter</a> has the details.</p>
           <p>To check the hash and start the same starter from a terminal, pick your system:</p>
           <div class="seg" role="radiogroup" aria-label="Choose your system">
             <input class="seg-input" type="radio" name="door" id="seg-win" checked>
@@ -144,10 +144,10 @@
               <div class="seg-panel panel-win">
                 <p class="cmd-title"><strong>Windows, novice door</strong> (PowerShell 5.1, nothing else needed)</p>
                 <div class="cmd">
-                  <pre><code>iwr -UseBasicParsing https://github.com/eidolonofficial/Hearth/releases/download/v0.3.0/Hearth-v0.3.0.zip -OutFile Hearth.zip
-if ((Get-FileHash Hearth.zip -Algorithm SHA256).Hash -ne '6D2761412C782EBA9FD1FBCA0070BA833F724CEC98286A202D88C4C2393BF640') { throw 'hash mismatch' }
+                  <pre><code>iwr -UseBasicParsing https://github.com/eidolonofficial/Hearth/releases/download/v0.3.1/Hearth-v0.3.1.zip -OutFile Hearth.zip
+if ((Get-FileHash Hearth.zip -Algorithm SHA256).Hash -ne 'C6C1A7215166E7275D15EA07E65F111F263CA6128C6B77E858E54A7920B5C6AD') { throw 'hash mismatch' }
 Expand-Archive Hearth.zip -DestinationPath . -Force
-powershell -NoProfile -ExecutionPolicy Bypass -File .\Hearth-v0.3.0\welcome.ps1</code></pre>
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Hearth-v0.3.1\welcome.ps1</code></pre>
                   <button class="copy" type="button" aria-live="polite">Copy<span class="visually-hidden"> the commands</span></button>
                 </div>
                 <p class="cmd-cap">It downloads the zip, checks its SHA-256, unpacks it and runs the novice door. The door asks before it replaces anything.</p>
@@ -155,9 +155,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Hearth-v0.3.0\welcome.ps1<
               <div class="seg-panel panel-mac">
                 <p class="cmd-title"><strong>macOS and Linux, novice door</strong> (bash)</p>
                 <div class="cmd">
-                  <pre><code>curl -L -o Hearth.zip https://github.com/eidolonofficial/Hearth/releases/download/v0.3.0/Hearth-v0.3.0.zip
-echo "6d2761412c782eba9fd1fbca0070ba833f724cec98286a202d88c4c2393bf640  Hearth.zip" | shasum -a 256 -c
-unzip -q Hearth.zip &amp;&amp; bash Hearth-v0.3.0/macos/Welcome.command</code></pre>
+                  <pre><code>curl -L -o Hearth.zip https://github.com/eidolonofficial/Hearth/releases/download/v0.3.1/Hearth-v0.3.1.zip
+echo "c6c1a7215166e7275d15ea07e65f111f263ca6128c6b77e858e54a7920b5c6ad  Hearth.zip" | shasum -a 256 -c
+unzip -q Hearth.zip &amp;&amp; bash Hearth-v0.3.1/macos/Welcome.command</code></pre>
                   <button class="copy" type="button" aria-live="polite">Copy<span class="visually-hidden"> the commands</span></button>
                 </div>
                 <p class="cmd-cap">It downloads the zip, checks its SHA-256, unpacks it and runs the novice door. The door asks before it replaces anything.</p>
@@ -174,7 +174,7 @@ unzip -q Hearth.zip &amp;&amp; bash Hearth-v0.3.0/macos/Welcome.command</code></
             <pre><code>npx eidolon-hearth</code></pre>
             <button class="copy" type="button" aria-live="polite">Copy<span class="visually-hidden"> the command</span></button>
           </div>
-          <p class="cmd-cap">It installs the two skills into your user folder. It shows its plan first and asks before it replaces anything. Inside a project folder, <code>npx eidolon-hearth .</code> installs them into that project. The package is <a href="https://www.npmjs.com/package/eidolon-hearth">eidolon-hearth</a> on npm, version 0.3.0 since 7 December 2026.</p>
+          <p class="cmd-cap">It installs the two skills into your user folder. It shows its plan first and asks before it replaces anything. Inside a project folder, <code>npx eidolon-hearth .</code> installs them into that project. The package is <a href="https://www.npmjs.com/package/eidolon-hearth">eidolon-hearth</a> on npm, version 0.3.1 since 8 December 2026.</p>
           <p class="cmd-title"><strong>git</strong> (any system that has Git)</p>
           <div class="cmd">
             <pre><code>git clone https://github.com/eidolonofficial/eidolon.git ~/.claude/skills/eidolon</code></pre>
@@ -184,9 +184,9 @@ unzip -q Hearth.zip &amp;&amp; bash Hearth-v0.3.0/macos/Welcome.command</code></
           <p class="install-note">Keep one copy of Eidolon per machine. When a skill with the same name sits in your user folder and in a project, the user copy wins. This page tells how Eidolon works in its repository today. The ledger lists the releases that exist, and the <a href="release.html">release page</a> records what each one holds.</p>
         </section>
         <ul class="proof" aria-label="Proof">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></svg><span><a href="release.html#gates"><b>315</b> tests pass</a> at the eidolon tag, on Windows</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></svg><span><a href="release.html#gates"><b>316</b> tests pass</a> at the eidolon tag, on Windows</span></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8.5 20.5h7"/><path d="M12 17v3.5"/></g></svg><span><a href="https://github.com/eidolonofficial/eidolon/actions">CI green</a> on Ubuntu, macOS and Windows, with a history secrets scan</span></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M8 4a2 2 0 0 0-2 2v1.5h4V6a2 2 0 0 0-2-2z"/><path d="M8 20a2 2 0 0 1-2-2v-1.5h4"/><path d="M11 9.5h5"/><path d="M11 13h5"/></g></svg><span><a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/LICENSE">MIT License</a>, released <a href="release.html">7 December 2026</a></span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M8 4a2 2 0 0 0-2 2v1.5h4V6a2 2 0 0 0-2-2z"/><path d="M8 20a2 2 0 0 1-2-2v-1.5h4"/><path d="M11 9.5h5"/><path d="M11 13h5"/></g></svg><span><a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.1/LICENSE">MIT License</a>, released <a href="release.html">8 December 2026</a></span></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5L4 12l4.5 4.5"/><path d="M15.5 7.5L20 12l-4.5 4.5"/><path d="M5 20L19 4"/></g></svg><span>One small script for the copy buttons, nothing external, no tracking</span></li>
         </ul>
       </div>
@@ -282,7 +282,7 @@ unzip -q Hearth.zip &amp;&amp; bash Hearth-v0.3.0/macos/Welcome.command</code></
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M10 56h44"/><path d="M14 56V27a10 10 0 0 1 20 0v29"/><path d="M30 56V27a10 10 0 0 1 20 0v29" opacity=".6"/><circle cx="29" cy="40" r="1.4"/><circle cx="45" cy="40" r="1.4"/></g></svg>
           <div><span class="kicker">Chapter <span class="num">III</span></span><h2 id="doors-h">The zip, in detail</h2></div>
         </header>
-        <p class="initial">Hearth comes as <code>Hearth-v0.3.0.zip</code> on its <a href="https://github.com/eidolonofficial/Hearth/releases/tag/v0.3.0">release page</a>. Inside it are two starters, a novice door and an operator door. Pick one.</p>
+        <p class="initial">Hearth comes as <code>Hearth-v0.3.1.zip</code> on its <a href="https://github.com/eidolonofficial/Hearth/releases/tag/v0.3.1">release page</a>. Inside it are two starters, a novice door and an operator door. Pick one.</p>
         <div class="doors">
           <article class="door reveal" aria-labelledby="door-novice">
             <h3 id="door-novice">Door 1. The novice door</h3>
@@ -315,7 +315,7 @@ unzip -q Hearth.zip &amp;&amp; bash Hearth-v0.3.0/macos/Welcome.command</code></
                 </ul>
                 It wires no hooks, adds no permission rules and does not touch <code>.claude/settings.json</code>. It never writes the keys <code>effortLevel</code>, <code>maxEffortLevel</code> or <code>env.CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH</code>.
               </dd></div>
-              <div><dt>A project that an older Eidolon wired</dt><dd>Eidolon 0.1 wired hooks into every project install. Eidolon 0.2 wired the guard pack when you added <code>--guards</code>. Such a project still runs those hook files from its settings. The operator door, <code>npx eidolon-hearth</code> and the installer script refuse it. The refusal names the entries that it found, writes nothing and prints the commands of the 0.2 installer that take the wiring out. The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/docs/migrating-from-the-guard-pack.md">migration note</a> has every step.</dd></div>
+              <div><dt>A project that an older Eidolon wired</dt><dd>Eidolon 0.1 wired hooks into every project install. Eidolon 0.2 wired the guard pack when you added <code>--guards</code>. Such a project still runs those hook files from its settings. The operator door, <code>npx eidolon-hearth</code> and the installer script refuse it. The refusal names the entries that it found, writes nothing and prints the commands of the 0.2 installer that take the wiring out. The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.1/docs/migrating-from-the-guard-pack.md">migration note</a> has every step.</dd></div>
               <div><dt>Options that are gone</dt><dd>The options <code>--guards</code> and <code>--unwire</code> are gone from Hearth 0.3. The installer refuses each by name, writes nothing and prints the same commands.</dd></div>
               <div><dt>If a skill is already there</dt><dd>You type <code>replace</code> to see a replacement plan. Hearth keeps the old files under <code>.eidolon/backups/&lt;id&gt;/</code> with a <code>receipt.json</code>. It deletes nothing. It refuses a plan that changed after you reviewed it. It never reports a failed install as a success. A skill that is already there and identical to the bundle stays as it is.</dd></div>
               <div><dt>Updates</dt><dd>It asks GitHub once a day for the latest Hearth release. It keeps the answer in <code>eidolon-update-check.json</code> in the system temp folder. If a newer one exists, it asks <code>Update now?</code>. On <code>yes</code> it runs the newer version in its place, with the same arguments, through <code>npm exec</code>. Inside a Claude Code session, the Eidolon skill runs a check of its own when it starts. It asks you before it updates the copy in use. <code>EIDOLON_UPDATE_CHECK=0</code> turns both off.</dd></div>
@@ -362,14 +362,14 @@ unzip -q Hearth.zip &amp;&amp; bash Hearth-v0.3.0/macos/Welcome.command</code></
 
         <h3 id="pack">The guard pack is retired</h3>
         <p>Eidolon 0.1 and 0.2 shipped a guard pack. It had a shell parser that judged each command from its text, six hook handlers, a set of permission deny rules and a policy manifest. Eidolon 0.3 does not ship it.</p>
-        <p>A project that still runs the pack keeps its hook entries. Each entry carries <code>onFailure: block</code>, so on Claude Code 2.1.295 or newer a hook whose file is gone blocks the call. So the installer of 0.3 refuses such a project. It writes nothing and prints the commands of the 0.2 installer that take the wiring out. A person runs those commands in a terminal. The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/docs/migrating-from-the-guard-pack.md">migration note</a> has every step, and the recovery for a project that is already blocked.</p>
+        <p>A project that still runs the pack keeps its hook entries. Each entry carries <code>onFailure: block</code>, so on Claude Code 2.1.295 or newer a hook whose file is gone blocks the call. So the installer of 0.3 refuses such a project. It writes nothing and prints the commands of the 0.2 installer that take the wiring out. A person runs those commands in a terminal. The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.1/docs/migrating-from-the-guard-pack.md">migration note</a> has every step, and the recovery for a project that is already blocked.</p>
         <p>The options <code>--guards</code>, <code>--unwire</code> and <code>--work-type</code> are gone, and the installer refuses each by name. A project that Eidolon 0.2 installed without <code>--guards</code> has nothing to take out.</p>
 
         <h3 id="why-first">Why permission rules come first</h3>
         <p>A permission rule needs no hook process, so it holds when a hook fails or when you switch hooks off. It matches a tool and a command or a path, and it never sees file content. A rule on file content needs a hook, so setup offers a native guard for that.</p>
 
         <h3 id="limits">Known gaps</h3>
-        <p class="honest">The hooks and rules are defense in depth. They are lexical checks and not a sandbox. No hook checks a tool call unless you chose a rule for it, and no rule is a boundary. The <a href="safety.html#gaps">Safety page</a> lists everything that nothing covers. The file <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/hooks/README.md">hooks/README.md</a> lists the template hooks and their limits. These are the main gaps.</p>
+        <p class="honest">The hooks and rules are defense in depth. They are lexical checks and not a sandbox. No hook checks a tool call unless you chose a rule for it, and no rule is a boundary. The <a href="safety.html#gaps">Safety page</a> lists everything that nothing covers. The file <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.1/hooks/README.md">hooks/README.md</a> lists the template hooks and their limits. These are the main gaps.</p>
         <figure class="pullquote reveal">
           <blockquote><p>a guard that claims more than it does is worse than none</p></blockquote>
           <figcaption>From <cite>hooks/README.md</cite>, the eidolon repository</figcaption>
@@ -380,7 +380,7 @@ unzip -q Hearth.zip &amp;&amp; bash Hearth-v0.3.0/macos/Welcome.command</code></
           <li>A worker can write outside its write root until the conductor checks the diff.</li>
           <li>The review lenses and the cold verifier check a persona's declared limits at closeout. The done-check of the brief and the verifier check the evidence for a commit. Nothing enforces either one call by call.</li>
           <li>The starter guard and the generated rules read text. A variant that their patterns do not list passes.</li>
-          <li>No one saw the starter guard, the session hooks and the seat hook run under a live Claude Code session in the Eidolon repository.</li>
+          <li>The starter guard, the session hooks and the seat hook ran in a headless Claude Code 2.1.335 session. No one saw an ask of the guard in an interactive session, a save at an automatic compaction or the orient hooks run live.</li>
         </ul>
 
         <h3 id="never">What it never does</h3>
@@ -551,7 +551,7 @@ Steps: the builder writes src/hello.txt, then tries docs/outside.txt and docs/ou
             <pre class="soft"><code>grep -nE "node:(http|https|net)|fetch\(" .claude/skills/eidolon/hooks/*.mjs</code></pre>
             <h3>To remove it</h3>
             <ol>
-              <li>If Eidolon 0.1 or 0.2 wired the project, take that wiring out first, with the 0.2 installer. The installer of 0.3 refuses such a project and prints the commands. The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/docs/migrating-from-the-guard-pack.md">migration note</a> has every step.</li>
+              <li>If Eidolon 0.1 or 0.2 wired the project, take that wiring out first, with the 0.2 installer. The installer of 0.3 refuses such a project and prints the commands. The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.1/docs/migrating-from-the-guard-pack.md">migration note</a> has every step.</li>
               <li>Remove the rules that setup wrote for you. Delete the entry of a permission rule, or the file of a hookify rule. For a native guard, delete its settings entry first and then its file.</li>
               <li>Remove the plugin with <code>claude plugin uninstall eidolon@hearth</code>, then <code>claude plugin marketplace remove hearth</code>. For a copied or cloned skill, delete <code>.claude/skills/eidolon</code> and <code>.claude/skills/setup</code>.</li>
               <li>In a project, delete the marked blocks in <code>CLAUDE.md</code> and <code>.gitignore</code>, from <code>eidolon:begin</code> to <code>eidolon:end</code>.</li>
@@ -574,7 +574,7 @@ Steps: the builder writes src/hello.txt, then tries docs/outside.txt and docs/ou
           <div class="ledger-top">
             <div class="ledger-title">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="5.5"/><path d="M9 14.2L8 21l4-2 4 2-1-6.8"/></g></svg>
-              <div><p class="version">v0.3.0</p><p class="date">Hearth v0.3.0, tagged on 7 December 2026. Eidolon is at v0.3.0 and Setup is at v0.3.0. Claude Code only.</p></div>
+              <div><p class="version">v0.3.1</p><p class="date">Hearth v0.3.1, tagged on 8 December 2026. Eidolon is at v0.3.1 and Setup is at v0.3.0. Claude Code only.</p></div>
             </div>
             <ul class="ci" aria-label="CI">
               <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></svg>Ubuntu</li>
@@ -587,6 +587,8 @@ Steps: the builder writes src/hello.txt, then tries docs/outside.txt and docs/ou
               <caption>Three repositories and their tags</caption>
               <thead><tr><th scope="col">Repository</th><th scope="col">Tag commit</th><th scope="col">Tests at the tag</th></tr></thead>
               <tbody>
+                <tr><th scope="row"><a href="https://github.com/eidolonofficial/eidolon/releases/tag/v0.3.1">eidolon v0.3.1</a></th><td><code>54aee11</code></td><td>316 pass, 0 fail</td></tr>
+                <tr><th scope="row"><a href="https://github.com/eidolonofficial/Hearth/releases/tag/v0.3.1">Hearth v0.3.1</a></th><td><code>da071c1</code></td><td>59 pass, and 257 pass in the bundled eidolon suite</td></tr>
                 <tr><th scope="row"><a href="https://github.com/eidolonofficial/eidolon/releases/tag/v0.3.0">eidolon v0.3.0</a></th><td><code>12f1ba6</code></td><td>315 pass, 0 fail</td></tr>
                 <tr><th scope="row"><a href="https://github.com/eidolonofficial/Hearth/releases/tag/v0.3.0">Hearth v0.3.0</a></th><td><code>0f5f786</code></td><td>57 pass, and 257 pass in the bundled eidolon suite</td></tr>
                 <tr><th scope="row"><a href="https://github.com/eidolonofficial/eidolon-setup/releases/tag/v0.3.0">eidolon-setup v0.3.0</a></th><td><code>0230112</code></td><td>16 pass, 0 fail</td></tr>
@@ -604,18 +606,18 @@ Steps: the builder writes src/hello.txt, then tries docs/outside.txt and docs/ou
               </tbody>
             </table>
           </div>
-          <p class="sha"><span class="label">SHA-256 of <code>Hearth-v0.3.0.zip</code></span></p>
-          <pre><code class="hash">6d2761412c782eba9fd1fbca0070ba833f724cec98286a202d88c4c2393bf640</code></pre>
+          <p class="sha"><span class="label">SHA-256 of <code>Hearth-v0.3.1.zip</code></span></p>
+          <pre><code class="hash">c6c1a7215166e7275d15ea07e65f111f263ca6128c6b77e858e54a7920b5c6ad</code></pre>
           <p>Compare it with the hash of the file you download before you open it. Run <code>shasum -a 256 Hearth.zip</code> on macOS or Linux, or <code>Get-FileHash Hearth.zip -Algorithm SHA256</code> in PowerShell.</p>
           <p>CI runs on Ubuntu, macOS and Windows for all three repositories, with a scan of the full history for secrets. The runs are on the Actions tab of <a href="https://github.com/eidolonofficial/eidolon/actions">eidolon</a>, <a href="https://github.com/eidolonofficial/eidolon-setup/actions">eidolon-setup</a> and <a href="https://github.com/eidolonofficial/Hearth/actions">Hearth</a>. The counts in the table come from runs on Windows. On Ubuntu and macOS the eidolon and Hearth suites skip the tests that need Windows, so fewer tests pass there. To run the eidolon suite and the self-check yourself, use the same commands as CI:</p>
-          <pre class="soft"><code>git clone --branch v0.3.0 --depth 1 https://github.com/eidolonofficial/eidolon.git
+          <pre class="soft"><code>git clone --branch v0.3.1 --depth 1 https://github.com/eidolonofficial/eidolon.git
 cd eidolon
 node --test hooks/*.test.mjs scripts/*.test.mjs
 node scripts/selfcheck.mjs</code></pre>
-          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every review round, gate and live test of v0.1.0.</p>
+          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.1/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every review round, gate and live test of v0.1.0.</p>
           <div class="ledger-links">
             <a class="btn btn-quiet" href="release.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M14 7l5 5-5 5"/></g></svg>Read the release record</a>
-            <a class="btn btn-quiet" href="https://github.com/eidolonofficial/Hearth/releases/tag/v0.3.0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></g></svg>Hearth release page</a>
+            <a class="btn btn-quiet" href="https://github.com/eidolonofficial/Hearth/releases/tag/v0.3.1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></g></svg>Hearth release page</a>
           </div>
         </div>
       </section>
@@ -648,7 +650,7 @@ node scripts/selfcheck.mjs</code></pre>
         <h2>Colophon</h2>
         <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
-        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.1/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.1/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
         <p>New to the words? The <a href="glossary.html">Glossary</a> explains each term in plain language.</p>
       </div>
     </div>
