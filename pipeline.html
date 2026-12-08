@@ -16,13 +16,12 @@
   <header class="masthead">
     <div class="mast-inner">
       <p class="brand"><a href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg><span>Eidolon</span></a></p>
-      <p class="dateline">v0.2.0, December 2026</p>
+      <p class="dateline">v0.3.0, December 2026</p>
       <nav class="site-nav" aria-label="Site">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="safety.html">Safety</a></li>
           <li><a href="pipeline.html" aria-current="page">Pipeline</a></li>
-          <li><a href="autopilot.html">Autopilot</a></li>
           <li><a href="glossary.html">Glossary</a></li>
           <li><a href="release.html">Release</a></li>
           <li><a href="about.html">Makers</a></li>
@@ -62,7 +61,6 @@
           <li><a href="#fixes"><span class="n">8</span>The bounded fix loop</a></li>
           <li><a href="#verify"><span class="n">9</span>The cold verify and the close</a></li>
           <li><a href="#causal"><span class="n">10</span>Causal logic as a persona rail</a></li>
-          <li><a href="#principles"><span class="n">11</span>The engineering principles</a></li>
         </ol>
       </nav>
 
@@ -74,7 +72,7 @@
         <div class="chapter-body">
           <p class="initial">A build takes one work item to one commit. It runs these stages in order:</p>
           <ol class="stages">
-            <li><strong>specify</strong>: a look at the project, a short interview and the tier. The result is a spec for you to approve.</li>
+            <li><strong>specify</strong>: a look at the project, a <a href="index.html#interview">short interview</a> and the tier. The result is a spec for you to approve.</li>
             <li><strong>plan</strong>: an inventory, the work items and the agent count. The result is the wave plan.</li>
             <li><strong>build</strong>: agents build in parallel chains, each with its test first.</li>
             <li><strong>gate</strong>: the own check commands of the project run as one check.</li>
@@ -151,8 +149,8 @@
           </ol>
           <p>A chain is an ordered list of work items. Items that share a write root, or that depend on each other, go in one chain. Every other item is a chain of its own.</p>
           <dl class="facts">
-            <div><dt>Path A</dt><dd>The host has the Workflow tool. The main session starts the script with it, from an args object that it saves first as <code>.claude/waves/&lt;date&gt;-&lt;slug&gt;-args.json</code>. This is the choice at standard and high risk.</dd></div>
-            <div><dt>Path B</dt><dd>The host has no Workflow tool, or the work is trivial. The same stages run by direct dispatch with the same prompts. One message starts the first step of every chain, and the conductor runs the gate itself.</dd></div>
+            <div><dt>Path A</dt><dd>The main session starts the script with the Workflow tool, from an args object that it saves first as <code>.claude/waves/&lt;date&gt;-&lt;slug&gt;-args.json</code>. This is the choice at standard and high risk. It needs Claude Code 2.1.154 or newer. If the tool is absent or will not start, Eidolon says so and stops. It does not run a standard or high-risk build by direct dispatch in its place.</dd></div>
+            <div><dt>Path B</dt><dd>The work is trivial, or a fix round falls after the script returns. The same stages run by direct dispatch with the same prompts. One message starts the first step of every chain, and the conductor runs the gate itself.</dd></div>
             <div><dt>What it returns</dt><dd>An object with eight fields:<ul><li><code>build</code></li><li><code>finalGate</code></li><li><code>reviews</code></li><li><code>mustFixCount</code></li><li><code>fixRounds</code></li><li><code>unresolved</code></li><li><code>errors</code></li><li><code>status</code></li></ul>The status is <code>GREEN</code> or <code>RED-SURFACE-TO-CONTROLLER</code>.</dd></div>
             <div><dt>One tree</dt><dd>Every agent works in the caller's tree. So chains have separate write roots. The conductor dispatches work that needs its own worktree directly, and it merges that work before any gate.</dd></div>
             <div><dt>After it returns</dt><dd>The script stops after the fix loop. The conductor then dispatches the architect and the verifier itself.</dd></div>
@@ -178,7 +176,7 @@
           <div><span class="kicker">Chapter <span class="num">4</span></span><h2 id="agents-h">The roster of agents</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">Eidolon ships a roster of 17 runnable agent files in its <code>agents</code> folder. A script makes them from the persona files in <code>references/personas</code>, and a check mode proves that the two stay in step. Each file sets the tools, the model and the effort of one role.</p>
+          <p class="initial">Eidolon ships a roster of 16 runnable agent files in its <code>agents</code> folder. A script makes them from the persona files in <code>references/personas</code>, and a check mode proves that the two stay in step. Each file sets the tools, the model and the effort of one role.</p>
           <div class="table stack">
             <table role="table">
               <caption>The roster, by role</caption>
@@ -191,7 +189,7 @@
                 <tr role="row"><th scope="row" role="rowheader">The defender</th><td role="cell" data-label="Agent files"><code>security-blue</code></td><td role="cell" data-label="Tools">The builder tools, and WebFetch</td><td role="cell" data-label="Model and effort">opus, with high effort</td></tr>
                 <tr role="row"><th scope="row" role="rowheader">The planner</th><td role="cell" data-label="Agent files"><code>sprint-architect</code></td><td role="cell" data-label="Tools">Read, Grep, Glob, Skill</td><td role="cell" data-label="Model and effort">opus, with high effort</td></tr>
                 <tr role="row"><th scope="row" role="rowheader">The verifier</th><td role="cell" data-label="Agent files"><code>verifier</code></td><td role="cell" data-label="Tools">Read, Grep, Glob, Bash, Skill</td><td role="cell" data-label="Model and effort">opus, with xhigh effort</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Skill makers</th><td role="cell" data-label="Agent files"><code>skill-author</code> and <code>skill-scout</code></td><td role="cell" data-label="Tools">The author has the builder tools. The scout has WebSearch, WebFetch and Read.</td><td role="cell" data-label="Model and effort">sonnet, with medium effort</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">The skill maker</th><td role="cell" data-label="Agent files"><code>skill-author</code></td><td role="cell" data-label="Tools">The builder tools</td><td role="cell" data-label="Model and effort">sonnet, with medium effort</td></tr>
               </tbody>
             </table>
           </div>
@@ -222,7 +220,7 @@ effort: xhigh
               </tbody>
             </table>
           </div>
-          <p>The model and the effort of a worker come from its agent file, and the wave plan states them for each item. A brief can lower the tier of a worker. It never raises the tier above the agent file. A re-plan can move a failed item one tier up. Eidolon names a model by its alias only. An alias means the current model of its kind. With the guard pack wired, a dispatch that names no tier gets a note and not a question.</p>
+          <p>The model and the effort of a worker come from its agent file, and the wave plan states them for each item. A brief can lower the tier of a worker. It never raises the tier above the agent file. A re-plan can move a failed item one tier up. Eidolon names a model by its alias only. An alias means the current model of its kind.</p>
         </div>
       </section>
 
@@ -285,7 +283,7 @@ effort: xhigh
             <li>central_claim, with its cause, its falsifier and its evidence</li>
           </ol>
           <div class="with-note">
-            <p>A brief may also carry three to five short notes from the project memory and its fix log. They save a worker from a search that someone already made. With the guard pack wired, the dispatch gate asks when a write-capable brief has no Done-check line. In the live test on 2026-10-13, the gate refused the first dispatch because its done-check sat inside a sentence.</p>
+            <p>A brief may also carry three to five short notes from the project memory and its fix log. They save a worker from a search that someone already made. The brief contract asks for a Done-check line for an agent that can write. The executor refuses unknown arguments and carries that contract. Nothing asks about a dispatch that a person makes by hand. In the live test on 2026-10-13, the dispatch gate of the old guard pack refused the first dispatch because its done-check sat inside a sentence. That gate left with the pack.</p>
             <aside class="note" aria-label="What a done-check does not show">
               <span class="label">What this does not do</span>
               <p>A report that names evidence shows that the report names something real. It does not show that the done-check passed. The conductor checks that by state.</p>
@@ -329,8 +327,8 @@ effort: xhigh
           </ol>
           <p>A third red means that the plan was wrong. The conductor takes the part that fails back through the plan stage, and it never fixes it a third time. A re-plan that also ends red ends the build red. Its open findings go to you, and nothing ships.</p>
           <figure class="pullquote">
-            <blockquote><p>a loop with no evaluator, no stop condition and no budget is a runaway, not automation</p></blockquote>
-            <figcaption>From <cite>references/engineering-principles.md</cite>, the eidolon repository</figcaption>
+            <blockquote><p>a third red means the plan was wrong</p></blockquote>
+            <figcaption>From <cite>references/build-pipeline.md</cite>, the eidolon repository</figcaption>
           </figure>
           <p>The executor runs the two rounds. A fix-now row that appears after the script returns runs by direct dispatch, as on Path B.</p>
         </div>
@@ -387,30 +385,6 @@ effort: xhigh
           <p>A persona with no named standard behind it fails the lint. Eidolon never seats it. The docs call this rule "no anchor, no seat."</p>
         </div>
       </section>
-
-      <section class="chapter split" id="principles" aria-labelledby="principles-h">
-        <header class="chapter-head">
-          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 56h48"/><path d="M13 56V28l19-15 19 15v28"/><path d="M23 56V41a9 9 0 0 1 18 0v15"/><path d="M42 21v-9h5v13"/></g><path class="v-flame" d="M32 54c-4.5-2.5-5-7 0-12 1 3.5 4 4 4 7.5 0 2.5-1.5 4-4 4.5z"/></svg>
-          <div><span class="kicker">Chapter <span class="num">11</span></span><h2 id="principles-h">The engineering principles</h2></div>
-        </header>
-        <div class="chapter-body">
-          <p class="initial">These principles come from the published guidance of Anthropic for engineers, and from the Claude Code docs.</p>
-          <h3>Workflows before agents</h3>
-          <p>Use the simplest pattern that solves the task. One call with retrieval beats a chain. A chain beats a swarm. A new agent, loop or index has to name the failure it removes. Work directly when the task is small. Fan out when parallel work, isolation or an independent check adds evidence.</p>
-          <h3>Bounded loops</h3>
-          <p>No loop runs without a check that ends it and a stop condition. It also needs a cap on turns, time or tries. Each pass reads real output, such as a test exit code or a diff. It does not read its own claim. State goes to disk each pass, so a restart resumes.</p>
-          <h3>Retrieval</h3>
-          <p>Fetch what a step needs when it needs it. Keep paths, not file bodies. A corpus that fits in context goes in whole, with a prompt cache. It gets no index.</p>
-          <h3>DAG waves</h3>
-          <p>Write each wave as a dependency graph. Each node gets its own write folders. Independent nodes start together. Use one agent for a simple lookup. Use several only where the work divides into separate parts. Resume from the failed node, not from the start.</p>
-          <h3>Graphs</h3>
-          <p>Ask a code graph a structure question ("what calls this?") before you read files to answer it. The graph tools are optional. Without one, setup falls back to search and read.</p>
-          <h3>Context</h3>
-          <p>Workers return short summaries with paths for detail. Each agent gets the minimum tools. No two tools do the same job. Notes live in files, so they survive a trim of the context.</p>
-          <h3>Evaluation</h3>
-          <p>Grade the end state, not the route. The verifier is a fresh agent. Its task is to refute the claim, and it gets only the diff and the criteria. Show the command and its output, not a bare claim of a result.</p>
-        </div>
-      </section>
     </div>
   </main>
   <footer class="colophon">
@@ -420,7 +394,7 @@ effort: xhigh
         <h2>Colophon</h2>
         <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
-        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
         <p>New to the words? The <a href="glossary.html">Glossary</a> explains each term in plain language.</p>
       </div>
     </div>

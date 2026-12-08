@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eidolon safety</title>
-  <meta name="description" content="How setup writes the safety rules you pick, and what the opt-in guard pack checks, costs and cannot see.">
+  <meta name="description" content="How setup writes the safety rules you pick, how isolation works in Claude Code, what the retired guard pack did, and what nothing covers.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="lantern.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +16,12 @@
   <header class="masthead">
     <div class="mast-inner">
       <p class="brand"><a href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg><span>Eidolon</span></a></p>
-      <p class="dateline">v0.2.0, December 2026</p>
+      <p class="dateline">v0.3.0, December 2026</p>
       <nav class="site-nav" aria-label="Site">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="safety.html" aria-current="page">Safety</a></li>
           <li><a href="pipeline.html">Pipeline</a></li>
-          <li><a href="autopilot.html">Autopilot</a></li>
           <li><a href="glossary.html">Glossary</a></li>
           <li><a href="release.html">Release</a></li>
           <li><a href="about.html">Makers</a></li>
@@ -40,9 +39,9 @@
       <div class="wrap page-hero-grid">
         <div>
           <p class="kicker">On safety, or the keeper of the gates</p>
-          <h1>Your safety rules, and the guard pack</h1>
-          <p class="dek">How setup offers rules in plain words, what the opt-in pack checks and costs, and the written list of what it cannot see.</p>
-          <p class="lead">Eidolon wires no hooks of its own. Setup offers a few safety rules in plain words and writes the ones you pick. An example guard pack is there if you want more; it is frozen at 0.2.0, so it keeps working and gets no new checks. Every hook and rule is a lexical check on one tool call. It is defense in depth, never a sandbox, and the <a href="#gaps">known gaps</a> list what it cannot see. For isolation, use the sandbox mode of Claude Code or a container, permission rules and git.</p>
+          <h1>Your safety rules, and isolation</h1>
+          <p class="dek">How setup offers rules in plain words, what holds the line now that the guard pack is gone, and the written list of what nothing covers.</p>
+          <p class="lead">Eidolon wires no hooks of its own. Setup offers a few safety rules in plain words and writes the ones you pick. Eidolon 0.3 ships no guard pack, and it leaves isolation to Claude Code. Every hook and rule is a lexical check on one tool call. It is defense in depth, never a sandbox, and the <a href="#gaps">known gaps</a> list what nothing covers. For isolation, use permission deny rules, git, and the sandbox of Claude Code or a container.</p>
         </div>
         <div class="emblem"><svg class="orrery" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="200" cy="200" r="194" stroke-width="1" stroke-dasharray="1 9"/><circle cx="200" cy="200" r="176" stroke-width=".75" opacity=".7"/><circle cx="200" cy="200" r="150" stroke-width="1" stroke-dasharray="10 8" opacity=".45"/></g><g fill="currentColor"><circle cx="200" cy="24" r="4"/><circle cx="352" cy="288" r="3"/><circle cx="62" cy="310" r="2.5"/></g></svg><svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="32" r="10"/><circle cx="19" cy="32" r="4"/><path d="M29 32h27"/><path d="M48 32v8M54 32v6M40 32v5"/></g></svg></div>
       </div>
@@ -54,12 +53,11 @@
         <ol>
           <li><a href="#own"><span class="n">1</span>Your own rules</a></li>
           <li><a href="#three"><span class="n">2</span>Three ways to write a rule</a></li>
-          <li><a href="#pack"><span class="n">3</span>The example guard pack</a></li>
-          <li><a href="#checks"><span class="n">4</span>What the pack checks</a></li>
-          <li><a href="#cost"><span class="n">5</span>What the pack costs</a></li>
-          <li><a href="#gaps"><span class="n">6</span>Known gaps</a></li>
-          <li><a href="#posture"><span class="n">7</span>The posture</a></li>
-          <li><a href="#true"><span class="n">8</span>How the docs are kept true</a></li>
+          <li><a href="#isolation"><span class="n">3</span>Isolation</a></li>
+          <li><a href="#pack"><span class="n">4</span>The retired guard pack</a></li>
+          <li><a href="#gaps"><span class="n">5</span>Known gaps</a></li>
+          <li><a href="#posture"><span class="n">6</span>The posture</a></li>
+          <li><a href="#true"><span class="n">7</span>How the docs are kept true</a></li>
         </ol>
       </nav>
 
@@ -73,15 +71,15 @@
           <div class="with-note">
             <dl class="facts verdict-facts">
               <div><dt><span class="chip chip-block">Block</span></dt><dd>The call does not run. Claude sees the reason, when the tool can give one.</dd></div>
-              <div><dt><span class="chip chip-ask">Ask</span></dt><dd>You approve or decline. Several asks about one call become one question.</dd></div>
+              <div><dt><span class="chip chip-ask">Ask</span></dt><dd>You approve or decline.</dd></div>
               <div><dt><span class="chip chip-allow">Advise</span></dt><dd>The call runs and a note rides along as context. A rule that setup writes calls this verdict warn.</dd></div>
             </dl>
             <aside class="note" aria-label="Where the hooks are not wired">
               <span class="label">What this does not do</span>
-              <p>A project install, a copied skill and the zip wire no hooks. The guard pack comes only with <code>--guards</code>. A hook for one of your own rules comes only after you pick that rule.</p>
+              <p>A project install, a copied skill, the plugin and the zip wire no hooks. A hook for one of your own rules comes only after you pick that rule. Setup wires a template hook, such as session save and restore, only after you approve its plan.</p>
             </aside>
           </div>
-          <p>A block always wins over an ask.</p>
+          <p>Claude Code reads a permission rule as deny first, then ask, then allow. A native guard answers with the first rule that matches, so setup lists the blocks first.</p>
         </div>
       </section>
 
@@ -188,172 +186,103 @@
         </div>
       </section>
 
+      <section class="chapter split" id="isolation" aria-labelledby="isolation-h">
+        <header class="chapter-head">
+          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="27" r="9"/><circle cx="24" cy="27" r="13" stroke-dasharray="3.4 3.4" stroke-width="3.5"/><circle cx="24" cy="27" r="2.5"/><circle cx="45" cy="44" r="6"/><circle cx="45" cy="44" r="9" stroke-dasharray="2.6 2.6" stroke-width="3"/><circle cx="45" cy="44" r="1.8"/></g></svg>
+          <div><span class="kicker">Chapter <span class="num">3</span></span><h2 id="isolation-h">Isolation</h2></div>
+        </header>
+        <div class="chapter-body">
+          <p class="initial">Eidolon isolates nothing, and no rule that it writes is a boundary. Claude Code and git hold the line. This is what the Claude Code documentation said on 2026-12-07.</p>
+          <dl class="facts">
+            <div><dt>A deny rule</dt><dd>A <code>permissions.deny</code> rule blocks in every permission mode, <code>bypassPermissions</code> included. A subagent runs under the same rules as the main session. A rule matches the command text that Claude writes, so it is not a wall around the program.</dd></div>
+            <div><dt>Git</dt><dd>Git restores what it tracks. The installer keeps the files that it replaces under <code>.eidolon/backups/</code>, so you can go back.</dd></div>
+            <div><dt>A worktree</dt><dd>A risky worker can run in a worktree of its own, away from your own files.</dd></div>
+            <div><dt>The sandbox</dt><dd>The sandbox of Claude Code wraps the shell commands that Claude runs and the processes that they start. It allows writes to the current folder, a temp folder and the folders that you add. Network access goes through a proxy whose list of allowed domains starts empty. It is off until you turn it on, for example with <code>/sandbox</code>.</dd></div>
+            <div><dt>Where it runs</dt><dd>The sandbox runs on macOS, Linux and WSL2. It does not run on native Windows, where Claude Code runs commands with no sandbox. To use it on a Windows machine, run Claude Code inside WSL2.</dd></div>
+            <div><dt>What it leaves out</dt><dd>The file tools, the command hooks and the local MCP servers run outside the sandbox. So does a retry that Claude asks to run without the sandbox, unless you turn that off with <code>sandbox.allowUnsandboxedCommands</code>.</dd></div>
+            <div><dt>One boundary</dt><dd>To put every tool and process behind one boundary, run the Claude Code process itself in a container or a virtual machine.</dd></div>
+          </dl>
+          <h3 id="isolation-setup">What setup does about it</h3>
+          <ul>
+            <li>It prints the isolation advice for the platform that it found. On native Windows it says that the sandbox does not run there.</li>
+            <li>It offers the deny rules of the last chapter and writes the ones that you pick. It writes each rule for the Bash tool and again for the PowerShell tool.</li>
+            <li>It changes no sandbox, permission-mode or container setting. Those are your switches. Setup names the setting and stops.</li>
+            <li>It never calls a hook, a hookify rule or a deny rule isolation.</li>
+          </ul>
+        </div>
+      </section>
+
       <section class="chapter split" id="pack" aria-labelledby="pack-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M10 56h44"/><path d="M14 56V27a10 10 0 0 1 20 0v29"/><path d="M30 56V27a10 10 0 0 1 20 0v29" opacity=".6"/><circle cx="29" cy="40" r="1.4"/><circle cx="45" cy="40" r="1.4"/></g></svg>
-          <div><span class="kicker">Chapter <span class="num">3</span></span><h2 id="pack-h">The example guard pack</h2></div>
+          <div><span class="kicker">Chapter <span class="num">4</span></span><h2 id="pack-h">The retired guard pack</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">The folder <code>hooks/</code> holds an example guard pack for Claude Code. Nothing wires it by default. It is strict, and it costs time on every tool call, so you add it on purpose. For a few rules of your own, the tools in the last chapter are lighter.</p>
-          <p>The pack is frozen at 0.2.0. It judges commands from their text. Every review of it found spellings that slip past that reading. A security scan in December 2026 found 95, and we fixed all 95. It keeps working for a person who wires it, and it gets no new checks. A spelling found later goes on the <a href="#gaps">list of known gaps</a> instead of being fixed.</p>
+          <p class="initial">Eidolon 0.1 and Eidolon 0.2 shipped a guard pack. Eidolon 0.3 does not. This chapter says what the pack was, why it left and what covers its work now.</p>
           <dl class="facts">
-            <div><dt>What it holds</dt><dd>Six hook handlers, a deny floor of 24 permission rules and a policy manifest at <code>.eidolon/policy-manifest.json</code> that records what it wired.</dd></div>
-            <div><dt>How to add it</dt><dd>In the project, run <code>npx eidolon-hearth . --guards</code>. In a checkout of the skill, run <code>node scripts/install.mjs --project PATH --guards</code>. Both show a preview first. The preview ends with a line that applies exactly that plan, with its digest.</dd></div>
-            <div><dt>How to take it out</dt><dd>Run the same command with <code>--unwire</code> in place of <code>--guards</code>. It has the same preview, digest and backup. It removes the handlers and the deny rules that the policy manifest lists, and nothing else. Your own handlers, your own deny rules, the skill and the two marked blocks stay.</dd></div>
-            <div><dt>A rule you had before</dt><dd>Eidolon records a deny rule that you already had before <code>--guards</code> as yours. It stays, and a note names it.</dd></div>
-            <div><dt>Who runs the commands</dt><dd>A person runs both. The agent may run a preview and hand you the apply line. It never applies <code>--guards</code> or <code>--unwire</code>.</dd></div>
-            <div><dt>What it needs</dt><dd>Node 22 or newer. The hooks run Node, so keep Node installed for that project. The hooks are active in the next session.</dd></div>
-            <div><dt>The lock</dt><dd>Once wired, the pack guards its own wiring. The pack blocks a settings write that drops one of its handlers or deny rules. It blocks every shell, write and dispatch call when a handler, a deny rule or the policy manifest is gone. The message names the commands that repair the install or run <code>--unwire</code>.</dd></div>
-            <div><dt>An older Hearth</dt><dd>A copy of Hearth that does not carry the newer Eidolon refuses <code>--guards</code> and <code>--unwire</code> by name before it plans, and it writes nothing.</dd></div>
-            <div><dt>An older install</dt><dd>An install made before this change keeps its wiring until a person runs <code>--unwire</code>.</dd></div>
+            <div><dt>What it held</dt><dd>A shell parser that judged each command from its text. Six hook handlers: <code>guard-bash.mjs</code>, <code>guard-write.mjs</code>, <code>guard-dispatch.mjs</code>, <code>post-tool-entry.mjs</code>, <code>subagent-start.mjs</code> and <code>subagent-stop.mjs</code>. A set of permission deny rules. A policy manifest at <code>.eidolon/policy-manifest.json</code> that recorded what the pack wired.</dd></div>
+            <div><dt>How it got into a project</dt><dd>Eidolon 0.1 wired it with every project install and did not ask. Eidolon 0.2 wired it only when you added <code>--guards</code>.</dd></div>
+            <div><dt>Why it left</dt><dd>It judged commands from their text, and a variant that its patterns did not list passed. A security scan on 2026-12-01 found 95 issues, and 54 of them were in the parser. A probe on 2026-12-02 found about twenty more spellings that pass with no verdict. Each matched tool call cost one Node process of 100 to 260 ms. It was never a boundary.</dd></div>
+            <div><dt>What 0.3 removed</dt><dd>The parser, every guard that read commands through it, the deny floor and the policy manifest. The installer lost <code>--guards</code>, <code>--unwire</code> and <code>--work-type</code>, and it refuses each by name.</dd></div>
+            <div><dt>What 0.3 kept</dt><dd>The template hooks stay: session save and restore, seat surface, the three orient hooks, the post-commit memory sync, <code>starter-guard.mjs</code> and <code>trusted-exe.mjs</code>. The file <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/hooks/README.md">hooks/README.md</a> lists them and their limits.</dd></div>
           </dl>
-          <aside class="note" aria-label="What the pack does not do">
-            <span class="label">What this does not do</span>
-            <p>The pack does not wire itself, and Eidolon does not wire it for its own sessions. This repository wires none of these hooks.</p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="chapter split" id="checks" aria-labelledby="checks-h">
-        <header class="chapter-head">
-          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="27" r="9"/><circle cx="24" cy="27" r="13" stroke-dasharray="3.4 3.4" stroke-width="3.5"/><circle cx="24" cy="27" r="2.5"/><circle cx="45" cy="44" r="6"/><circle cx="45" cy="44" r="9" stroke-dasharray="2.6 2.6" stroke-width="3"/><circle cx="45" cy="44" r="1.8"/></g></svg>
-          <div><span class="kicker">Chapter <span class="num">4</span></span><h2 id="checks-h">What the pack checks</h2></div>
-        </header>
-        <div class="chapter-body">
-          <p class="initial">These checks run only when you wire the pack. Each one reads one tool call, and the first block ends the call.</p>
-          <h3 id="floor">The deny floor</h3>
-          <p>One edit to a settings file can silence every hook. So the floor has two layers. The first is a list of permission deny rules in <code>.claude/settings.json</code>. Claude Code's own permission parser reads them, so they hold even when someone turns the hooks off. They refuse a force push (<code>--force</code> or <code>-f</code>) and a <code>git config</code> of <code>core.hooksPath</code>. They also refuse <code>filter-branch</code>, <code>filter-repo</code> and any Write or Edit of <code>.claude/settings.local.json</code>. Each rule covers Bash and PowerShell alike. <code>--guards</code> adds eight more rules. They are Write and Edit denials for four paths: the installed skill, the policy manifest, the session state and the Eidolon manifest. That makes 24 rules in all. The rules leave <code>git push --force-with-lease</code> alone. The floor keeps its <code>Write(...)</code> entries for older hosts. Their <code>Edit(...)</code> twins are the ones that act.</p>
-          <p>The second layer is the hooks. A permission rule matches a tool and a command or path, never file content. "This write turns on <code>disableAllHooks</code>" is a fact about content, so a hook checks it.</p>
-          <h3 id="hooks">The hooks</h3>
+          <h3 id="after">What covers its work now</h3>
           <div class="table stack">
             <table role="table">
-              <caption>Six hooks, and the moment each one runs</caption>
+              <caption>What the pack did, and what covers it in Eidolon 0.3</caption>
               <thead role="rowgroup">
-                <tr role="row"><th scope="col" role="columnheader">When</th><th scope="col" role="columnheader">Hook</th><th scope="col" role="columnheader">What it does</th></tr>
+                <tr role="row"><th scope="col" role="columnheader">The pack</th><th scope="col" role="columnheader">After Eidolon 0.3</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><th scope="row" role="rowheader">Before Bash or PowerShell</th><td role="cell" data-label="Hook"><code>guard-bash.mjs</code></td><td role="cell" data-label="What it does">Ten checks in a fixed order. A PowerShell call reaches the same checks as a Bash call.</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Before Write or Edit</th><td role="cell" data-label="Hook"><code>guard-write.mjs</code></td><td role="cell" data-label="What it does">Seven checks on the file, and on what the file looks like after the write.</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Before Agent</th><td role="cell" data-label="Hook"><code>guard-dispatch.mjs</code></td><td role="cell" data-label="What it does">The dispatch gate, described below.</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">After Write or Edit</th><td role="cell" data-label="Hook"><code>post-tool-entry.mjs</code></td><td role="cell" data-label="What it does">Counts writes in a row to scaffold files such as hooks, scripts and config. The write guard advises from 6 and blocks at 10.</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">When a worker starts</th><td role="cell" data-label="Hook"><code>subagent-start.mjs</code></td><td role="cell" data-label="What it does">Hands the worker its write lane and the brief contract.</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">When a worker stops</th><td role="cell" data-label="Hook"><code>subagent-stop.mjs</code></td><td role="cell" data-label="What it does">Sends the worker back at most once if its report names no evidence.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Blocked a force push, a hook-skipping commit, a <code>core.hooksPath</code> change, <code>filter-branch</code> and <code>filter-repo</code></th><td role="cell" data-label="After Eidolon 0.3">Permission deny rules for the same commands, and branch protection on the remote.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Blocked a delete or an overwrite of records, <code>.git</code>, hooks and settings</th><td role="cell" data-label="After Eidolon 0.3">Git for everything that it tracks. <code>Edit(...)</code> deny rules for the settings files. The sandbox or a container, where you run one.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Kept <code>docs/fixes</code>, <code>docs/insights</code> and <code>docs/decisions</code> append-only</th><td role="cell" data-label="After Eidolon 0.3">Review of the diff.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Kept a worker inside its write roots</th><td role="cell" data-label="After Eidolon 0.3">The controller checks the diff against the write roots of the plan. A risky worker gets a worktree.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Blocked the declared anti-behaviors of a seated persona</th><td role="cell" data-label="After Eidolon 0.3">The persona text, the review lenses and the cold verifier.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Asked for evidence in a commit message</th><td role="cell" data-label="After Eidolon 0.3">The done-check of the brief and the verifier.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Asked before a dispatch with no done-check or no wave plan</th><td role="cell" data-label="After Eidolon 0.3">The pipeline executor. It refuses unknown arguments and carries the brief contract.</td></tr>
               </tbody>
             </table>
           </div>
-          <p>The file <a href="https://github.com/eidolonofficial/eidolon/blob/v0.2.0/hooks/README.md">hooks/README.md</a> lists every check in order, with its verdict.</p>
-          <h3 id="lanes">Write lanes</h3>
-          <p>A worker that can write anywhere can undo the controller's gates. So each worker gets a lane in <code>.claude/agent-scopes.json</code>. The lane names the folders the worker may read and write. The hooks block a worker's Write, Edit or shell write outside its lane. They also block any worker write outside the project, but they allow scratch files in the system temp folder. A reviewer gets an empty write list. A worker with no entry has no lane. The controller is your main session, and it never has a lane. Without the pack there is no lane file, and the write root in the brief is the rule.</p>
-          <h3 id="dispatch">The dispatch gate</h3>
-          <p>When the controller hands work to an agent, <code>guard-dispatch.mjs</code> checks the hand-off.</p>
-          <ul>
-            <li>It asks you when the brief names destructive, deploy or sensitive-data work. Examples are:<ul><li>a deploy or a publish</li><li>a migration</li><li>personal data or a payment</li><li>a credential</li><li>a wipe or a force push</li></ul></li><li>Eight everyday words left its list of triggers on 2026-12-01:<ul><li>security</li><li>trust safety</li><li>red team</li><li>blue team</li><li>release</li><li>token</li><li>key</li><li>delete</li></ul></li>
-            <li>It blocks a worker that tries to dispatch another worker.</li>
-            <li>For a worker that can write, it asks when the brief has no line that starts with <code>Done-check:</code> (or <code>Acceptance:</code>) and a real check after it. It treats <code>none</code>, <code>tbd</code> and similar placeholders as no check.</li>
-            <li>For a worker that can write, it asks when <code>.claude/waves/</code> holds no plan of at least 20 characters newer than the session start.</li>
-            <li>It adds a note, and no question, when the dispatch names no model tier. An ask is a denial when nobody is present.</li>
-            <li>It logs every dispatch it does not block to <code>.claude/.dispatch-log.jsonl</code>.</li>
-          </ul>
-          <h3 id="commits">The commit rules</h3>
-          <ul>
-            <li>The hooks block <code>--no-verify</code> on a commit or a push. They also block its short form <code>-n</code> on a commit.</li>
-            <li>They block a force push. They pass <code>--force-with-lease</code> on its own.</li>
-            <li>They block a mirror push, a <code>core.hooksPath</code> override, <code>filter-branch</code> and <code>filter-repo</code>.</li>
-            <li>They block a commit message that says a screen or a run works but names no evidence.</li>
-            <li>A commit that stages an image, video or PDF with no evidence named asks first.</li>
-            <li>Commands that throw away uncommitted work, such as <code>git reset --hard</code> or <code>git clean -f</code> with no path, ask first.</li>
-            <li>The records in <code>docs/fixes/</code>, <code>docs/insights/</code> and <code>docs/decisions/</code> only grow. The hooks pass an append to a record. They block a write that overwrites or deletes one.</li>
-          </ul>
-          <h3 id="short">What asks and what blocks</h3>
-          <p>Besides the dispatch and commit cases above, these ask you:</p>
-          <ul>
-            <li>A change the parser cannot place, such as a wildcard or unexpanded variable that can reach a protected file.</li>
-            <li>Code passed as a string to an interpreter, such as <code>node -e</code>, <code>python -c</code> or <code>eval</code>. The hooks ask when that code names git, a protected path, settings or hooks.</li>
-            <li>An archive that unpacks with no destination folder, or into the project root.</li>
-            <li>A command it cannot parse.</li>
-            <li>A write to a hook file by the controller. The hooks block a worker that does the same.</li>
-          </ul>
-          <p>These are blocked:</p>
-          <ul>
-            <li>A delete or a move of <code>.git</code>, a hook or the persona template. The same goes for the security policy, a record and a folder that holds one.</li>
-            <li>A shell command that changes a settings file or the installed skill.</li>
-            <li>A settings write that turns hooks off, or drops a hook entry or deny rule the install manages.</li>
-            <li>Writing through a file that has more than one hard link.</li>
-            <li>Spellings that once slipped past: 8.3 short names, alternate data streams, <code>/c/</code> drive paths and symlinks.</li>
-          </ul>
-          <p>These are the short versions. A call that matches neither full list in the README passes.</p>
+          <p>The <a href="#gaps">known gaps</a> say what each row leaves open.</p>
+          <h3 id="wired">A project that still runs the pack</h3>
+          <p>Each hook entry that the pack wrote carries <code>onFailure: block</code>. On Claude Code 2.1.295 or newer, a hook whose file is absent then blocks the call. If you replace the skill folder while those entries stay in the settings, every shell, write and agent call in that project is blocked.</p>
+          <p>So the installer of Eidolon 0.3 checks first. It refuses a project that still runs the pack, and it refuses your home folder on the same ground. It writes nothing, and no option overrides the refusal. It lists each entry that it found and prints the commands of the 0.2 installer that take the wiring out. A person runs those commands in a terminal. Claude does not take out its own guards.</p>
+          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/docs/migrating-from-the-guard-pack.md">migration note</a> has every step. It also says what to do when a project already blocks its own calls. A project that Eidolon 0.2 installed without <code>--guards</code> has nothing to take out.</p>
           <figure class="exhibit reveal">
-            <figcaption><span class="label">Exhibit C</span> One of the hook groups that <code>--guards</code> writes into <code>.claude/settings.json</code></figcaption>
+            <figcaption><span class="label">Exhibit C</span> One of the hook entries that the pack left in <code>.claude/settings.json</code></figcaption>
             <pre class="soft"><code>{"matcher": "Bash|PowerShell", "hooks": [{"type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/eidolon/hooks/guard-bash.mjs", "--project", "${CLAUDE_PROJECT_DIR}"], "timeout": 20, "onFailure": "block"}]}</code></pre>
           </figure>
-        </div>
-      </section>
-
-      <section class="chapter split" id="cost" aria-labelledby="cost-h">
-        <header class="chapter-head">
-          <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16c8.5-4.5 17-4.5 25 2 8-6.5 16.5-6.5 25-2v33c-8.5-4.5-17-4.5-25 2-8-6.5-16.5-6.5-25-2z"/><path d="M32 18v33"/><path d="M13 25c5-2 10-2 14 0M13 31c5-2 10-2 14 0M13 37c5-2 10-2 14 0"/></g><g class="v-seal" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="45" cy="38" r="6.5"/><path d="M41.5 43.5L40 51l5-2.5 5 2.5-1.5-7.5"/></g></svg>
-          <div><span class="kicker">Chapter <span class="num">5</span></span><h2 id="cost-h">What the pack costs</h2></div>
-        </header>
-        <div class="chapter-body">
-          <p class="initial">The pack starts one Node process for each matched tool call. That covers every shell call, every Write or Edit, every Agent dispatch and every worker start and stop. It is also strict. It blocks and asks by its own rules, and an ask stops a run when nobody is there to answer.</p>
-          <p>On 2026-12-01, on Windows 11 with Node 24, each of the six hooks ran 15 times. The test started each hook directly. In one pass the median was 100 to 140 ms per process. A second pass on the same machine gave 150 to 260 ms. The decision record that made the pack opt-in puts the cost under Claude Code at about half a second per tool call.</p>
-          <p>Your numbers depend on your machine. To repeat the measurement for one call in a project where you wired the pack, run this in a bash shell:</p>
-          <pre class="soft"><code>time (echo '{"tool_name":"Bash","tool_input":{"command":"npm test"}}' | node .claude/skills/eidolon/hooks/guard-bash.mjs --project .)</code></pre>
-          <p>The rules that setup writes for you cost less. A permission rule needs no process at all. A hookify rule runs a Python process. A native guard runs one Node process.</p>
         </div>
       </section>
 
       <section class="chapter split" id="gaps" aria-labelledby="gaps-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="26" rx="15" ry="19"/><ellipse cx="32" cy="26" rx="11" ry="15"/><path d="M32 45v9"/><path d="M23 56h18"/><path d="M28 9.5l2-3 2 3"/></g><path class="v-glint" d="M26 20l6-6M26.5 27l11-11" fill="none" stroke-width="1.25" stroke-linecap="round"/></svg>
-          <div><span class="kicker">Chapter <span class="num">6</span></span><h2 id="gaps-h">Known gaps</h2></div>
+          <div><span class="kicker">Chapter <span class="num">5</span></span><h2 id="gaps-h">Known gaps</h2></div>
         </header>
         <div class="chapter-body">
           <figure class="pullquote">
-            <blockquote><p>a guard that claims more than it does is worse than none; this is the honest list</p></blockquote>
+            <blockquote><p>a guard that claims more than it does is worse than none</p></blockquote>
             <figcaption>From <cite>hooks/README.md</cite>, the eidolon repository</figcaption>
           </figure>
-          <p class="initial">These are the shapes the checks and the deny floor do not cover, as of v0.2.0. The pack is frozen at this release, so a spelling found later is added here, not fixed. The security scan of December 2026 found 95 issues, and all are fixed. The list below is what remains.</p>
+          <p class="initial">These are the shapes that the rules and the template hooks of Eidolon 0.3 do not cover, as of v0.3.0. No hook checks a tool call unless you chose a rule for it, and no rule is a boundary. The first seven items are what each part of the old pack left open. The rest are limits of what stays.</p>
           <ul>
-            <li>A script named on the command line is read once, one level deep, and judged by what it says. A path the script builds at run time is not resolved, so such a script asks you instead of blocking. A module the script imports, a script it runs, a file it writes and then runs, and the test files that <code>node --test</code> runs are not read. The scan is lexical. A call spelled in a way the patterns miss passes.</li>
-            <li>A script outside the project folder is not read. A worker with a lane is asked about it. The controller is not.</li>
-            <li>Git config includes are followed one level. An include inside an included file is not read. An <code>includeIf</code> is followed whatever its condition.</li>
-            <li>A shell <code>-c</code>, <code>eval</code> or <code>iex</code> body is parsed one level, and only when it names nothing protected and holds no <code>$</code> or backtick. Otherwise it asks, and only when it names git, a protected path or settings.</li>
-            <li>The controller's whole-tree check reads local refs. <code>git pull</code> is compared with the remote-tracking ref as it stands before the fetch. <code>git am</code>, <code>git stash pop</code> and <code>git reset</code> without <code>--hard</code> are not compared.</li>
-            <li>The hard-link check runs on a literal operand that exists. A wildcard or <code>$var</code> operand is not checked. A link a program makes after it starts is seen only through the scan of its source.</li>
-            <li>A variable set in an earlier tool call is not tracked. <code>GIT_DIR</code> exported in one call and git run in the next is not seen.</li>
-            <li>The hooks are not an operating system sandbox. Pair them with Claude Code's permission rules and its sandbox mode. What a program does after it starts is seen only through the scan of its source.</li>
-            <li>A hook script that is missing, or that crashes with exit code 1, does not block the call on Claude Code before 2.1.295. The installer writes <code>onFailure: block</code> on every hook entry, and 2.1.295 or newer honors it. Version 2.1.206 accepts the key and still fails open.</li>
-            <li>A PowerShell comma array, such as <code>Remove-Item -Recurse src,docs</code>, passes with no verdict.</li>
-            <li>A PowerShell script block that a pipe feeds passes with no verdict.</li>
-            <li>A <code>$( )</code> inside an unquoted heredoc body passes. So does one inside a PowerShell <code>@" "@</code> here-string.</li>
-            <li>The lifecycle scripts of <code>npm install</code> and <code>npm ci</code> are not read.</li>
-            <li><code>xargs</code> that feeds git passes, and so does <code>uv run</code>.</li>
-            <li><code>HOME</code> set by <code>read</code> or <code>printf -v</code> before git passes. Git then reads the config in that folder.</li>
-            <li>Text that git stores and that the same command then runs passes.</li>
-            <li>A <code>cd</code> inside a <code>{ }</code> group in a pipe is read as a move of the shell. Bash runs that group in a subshell.</li>
-            <li>A substitution in a piped command reads the pipe, and the guard does not see that.</li>
-            <li><code>git checkout -</code>, <code>git switch -</code> and <code>git rebase -</code> pass when the previous branch changes a hook.</li>
-            <li>For a worker, a substitution or a variable inside a git word passes the seat check.</li>
-            <li>In PowerShell next to git, a write to the environment passes through an alias of <code>New-PSDrive</code>. It also passes through <code>SetEnvironmentVariable</code> called by <code>.Invoke</code>.</li>
-            <li>Some spellings ask where a block was meant. A PowerShell <code>if</code>, <code>foreach</code> or <code>try</code> block is one.</li>
-            <li><code>poetry run</code> and <code>pipenv run</code> of a delete ask. So does a nested substitution after a protected name.</li>
-            <li>For a worker with a lane, git inside a <code>bash -c</code> body only asks. The lane does not read that body.</li>
-            <li>The guard does not follow a <code>core.worktree</code> stored in the repository config.</li>
-            <li>It does not follow <code>--exec-path</code> or <code>GIT_EXEC_PATH</code>, and it does not read aliases from the system config.</li>
-            <li><code>python -m</code> is read from the working folder only.</li>
-            <li>A yarn option that takes a value and that the parser does not know can move the script name.</li>
-            <li>An outside write through a chain of file links whose middle link has a protected name is judged by its first and last names only. A parent of a protected folder among the operands of an unmodeled tool counts only when an argument names a delete or move.</li>
-            <li>A share, bind mount or mapped drive whose target is a folder inside the project, and that the system cannot resolve, reads as outside the project.</li>
-            <li>A command with some 25,000 operands, or some 20,000 unquoted brace groups, runs past the 20 second hook timeout. On Claude Code 2.1.295 or newer the call is then blocked.</li>
-            <li>The guard judges a script by its literal targets when every file call has a literal target. It does not judge a protected name elsewhere in such a script.</li>
-            <li>The stop hook reads the last message of a worker and nothing else. A worker that hands its report back through a handback tool leaves only its final text there. A report with evidence can then read as bare and cost one send-back. A second bare report passes. A worker with no agent id is never sent back.</li>
-            <li>The host documentation says that the key <code>onFailure</code> has no effect on the SubagentStop hook.</li>
-            <li>The sensitive-dispatch ask is a keyword match on the brief. A brief with only one of the eight everyday words that left the list is no longer asked about. A destructive brief that uses none of the listed phrases never was.</li>
-            <li>A desktop worktree session reads its settings and hooks from the main checkout. The hooks judge a file in the worktree by its path from that root. A delete of a parent folder there, such as <code>rm -rf docs</code>, passes where it blocks at the main root. A worker whose lane is <code>src/**</code> is blocked from <code>src/</code> inside the worktree. Only the drift guard strips the worktree prefix.</li>
-            <li>With the pack wired, <code>.claude/eidolon-manifest.yaml</code> is a managed path. Setup then shows you the text to save instead of writing the file.</li>
-            <li>The host documentation says that a permission rule of the form <code>Write(path)</code> matches nothing. The <code>Edit(...)</code> entries of the deny floor are the ones that act.</li>
-            <li>The stop hook fix, the drift guard fix for worktrees and the starter guard did not yet run in a live Claude Code session.</li>
+            <li>A permission rule matches the command as written. <code>git -C x push -f</code> passes a rule for <code>git push -f</code>. Branch protection on the remote covers a force push that slips past.</li>
+            <li>Without a sandbox or a container, a command that removes an untracked file removes it for good. Git restores only what it tracks.</li>
+            <li>Nothing enforces the append-only records on each write. Review of the diff is the check, and git shows any change to a record.</li>
+            <li>A worker can write outside its write root until the controller checks the diff.</li>
+            <li>Nothing enforces the declared anti-behaviors of a persona call by call. The review lenses and the cold verifier check them at closeout.</li>
+            <li>Nothing checks the evidence in a commit message when you commit. The done-check of the brief and the verifier check it.</li>
+            <li>Nobody asks about a dispatch that a person makes by hand.</li>
+            <li>A permission rule never sees file content. A <code>Read</code> rule does not stop a script that opens the file itself. A rule on file content needs a hook.</li>
+            <li>The starter guard and the rules that setup generates read text. They do not parse a shell, follow a script or see what a program does after it starts. A variant that their patterns do not list passes.</li>
+            <li>A hookify rule lets the call run on any error. A hookify warn reaches you and never Claude. A hookify block gives Claude no reason. Hookify needs Python 3 under the name <code>python3</code>.</li>
+            <li>A native guard whose file is gone or crashes does not stop the call, and Claude Code shows a hook error. An entry with <code>"onFailure": "block"</code> does stop it on Claude Code 2.1.295 or newer. The example entry for a native guard has no such key.</li>
+            <li>A <code>Write(path)</code> rule matches nothing on a current host. Its <code>Edit(...)</code> twin is the one that acts.</li>
+            <li>The sandbox does not run on native Windows. It wraps shell commands only. The file tools, the command hooks and the local MCP servers run outside it.</li>
+            <li>The session, seat and orient hooks only advise, and they fail open. A hook that is missing, slow or failing never blocks a session start. The seat hook shows the seat and enforces nothing.</li>
+            <li>No one saw the starter guard, the session save and restore hooks and the seat hook run under a live Claude Code session in the Eidolon repository.</li>
           </ul>
         </div>
       </section>
@@ -361,14 +290,14 @@
       <section class="chapter split" id="posture" aria-labelledby="posture-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 57V25"/><path d="M55 57V25"/><path d="M9 25c7-11 39-11 46 0"/><path d="M18 57V21M25.5 57V18.5M32 57V17.5M38.5 57V18.5M46 57V21"/><path d="M9 39h46"/><path d="M5 57h54"/></g><circle class="v-glow" cx="32" cy="9" r="3"/></svg>
-          <div><span class="kicker">Chapter <span class="num">7</span></span><h2 id="posture-h">The posture</h2></div>
+          <div><span class="kicker">Chapter <span class="num">6</span></span><h2 id="posture-h">The posture</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">Every hook and every rule that Eidolon writes or ships is a lexical check on one tool call. This is the claim, and it is the whole claim.</p>
+          <p class="initial">Every guard and every rule that Eidolon writes or ships is a lexical check on one tool call. The session hooks only advise. This is the claim, and it is the whole claim.</p>
           <dl class="facts">
             <div><dt>Lexical checks</dt><dd>A lexical check reads the text of a command or the text of a file write. It does not see what a program does when it runs. A command spelled in an unusual way can pass it.</dd></div>
             <div><dt>Defense in depth</dt><dd>Several partial protections stack: permission rules, hooks, the permission prompts of Claude Code and your own review. None of them is a wall.</dd></div>
-            <div><dt>Never a sandbox</dt><dd>A sandbox is a wall that the system builds around a program. These checks are not one, and no file of Eidolon says that they are. Pair them with the permission rules of Claude Code and its sandbox mode, where Claude Code offers one.</dd></div>
+            <div><dt>Never a sandbox</dt><dd>A sandbox is a wall that the system builds around a program. These checks are not one, and no file of Eidolon says that they are. Pair them with the permission rules of Claude Code and with its sandbox or a container. The <a href="#isolation">isolation chapter</a> says where the sandbox runs.</dd></div>
           </dl>
         </div>
       </section>
@@ -376,17 +305,18 @@
       <section class="chapter split" id="true" aria-labelledby="true-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="7" r="2.5"/><path d="M24 17c0-5 3.5-7.5 8-7.5s8 2.5 8 7.5"/><path d="M20 18h24l4 6H16z"/><path d="M18 26h28l-3 26H21z"/><path d="M23 30h18l-2 18H25z" opacity=".55"/><path d="M20 56h24"/></g><path class="v-flame" d="M32 33c3.5 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 1.5-5 5-9z"/></svg>
-          <div><span class="kicker">Chapter <span class="num">8</span></span><h2 id="true-h">How the docs are kept true</h2></div>
+          <div><span class="kicker">Chapter <span class="num">7</span></span><h2 id="true-h">How the docs are kept true</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">The project treats <code>hooks/README.md</code> as output generated from the code. The script <code>scripts/hooks-readme-check.mjs</code> compares the two. It checks the wiring, the order of the checks and the hook rows. It also checks the project argument, the "What asks" section title and the absence of dashes. It reads the plan that <code>--guards</code> writes, and it counts every test skip.</p>
+          <p class="initial">Since Eidolon 0.3, <code>hooks/README.md</code> is written by hand. The script that compared it with the code of the pack left with the pack. The audit still checks that every path the file names exists.</p>
           <figure class="pullquote">
-            <blockquote><p>When a hook, an evaluator, a wiring entry or a test skip changes, change this file in the same commit; never silence the check.</p></blockquote>
-            <figcaption>From <cite>hooks/README.md</cite>, the eidolon repository</figcaption>
+            <blockquote><p>When a template hook changes, change its row in the same commit.</p></blockquote>
+            <figcaption>From <cite>CLAUDE.md</cite>, the eidolon repository</figcaption>
           </figure>
-          <p>Before v0.1.0, the hooks went through three review rounds and the installer through two, with the findings fixed test first. Each of those rounds replayed the previous round's payloads and 60 ordinary developer commands, so a fix that blocked normal work showed up. The <a href="release.html#rounds">release page</a> has their counts.</p>
+          <p>Two checks on the repository stay in a test. The repository wires none of its own hooks, and no retired pack file comes back. No test of the hooks is skipped on any system, and every run quotes its skipped count.</p>
+          <p>The review history below is about the pack. Before v0.1.0, its hooks went through three review rounds and the installer through two, with the findings fixed test first. Each of those rounds replayed the previous round's payloads and 60 ordinary developer commands, so a fix that blocked normal work showed up. The <a href="release.html#rounds">release page</a> has their counts.</p>
           <p>Rounds 5 and 6 followed for v0.1.1. Round 5 was a review by execution, and round 6 fixed what round 5 had over-blocked. The changelog and one fix record describe the two rounds, and neither counts findings by severity.</p>
-          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.2.0/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every round, gate and live test of v0.1.0, and each open item with the check that settles it.</p>
+          <p>The <a href="https://github.com/eidolonofficial/eidolon/blob/v0.3.0/docs/decisions/2026-10-13-archive-branches-and-v010-re-cut.md">decision record</a> names every round, gate and live test of v0.1.0, and each open item with the check that settles it.</p>
         </div>
       </section>
     </div>
@@ -398,7 +328,7 @@
         <h2>Colophon</h2>
         <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
-        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
         <p>New to the words? The <a href="glossary.html">Glossary</a> explains each term in plain language.</p>
       </div>
     </div>

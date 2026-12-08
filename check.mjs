@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const PAGES = ['index.html', 'safety.html', 'pipeline.html', 'autopilot.html', 'glossary.html', 'release.html', 'about.html'];
+const PAGES = ['index.html', 'safety.html', 'pipeline.html', 'glossary.html', 'release.html', 'about.html'];
 const TEXT_EXT = new Set(['.html', '.css', '.mjs', '.svg', '.txt', '.md', '.yml', '.json']);
 const DASH = /[\u2013\u2014]|&(?:ndash|mdash);|&#(?:8211|8212|x2013|x2014);/i;
 const LEGACY = new RegExp(['Fable', 'fox'].join(''), 'i');
