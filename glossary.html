@@ -16,13 +16,12 @@
   <header class="masthead">
     <div class="mast-inner">
       <p class="brand"><a href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="2.8" r="1.3"/><path d="M8.6 7.4c0-2.4 1.5-3.3 3.4-3.3s3.4.9 3.4 3.3"/><path d="M7.2 7.6h9.6l1.4 2.4H5.8z"/><path d="M6.6 10.6h10.8l-1 9H7.6z"/><path d="M9 22.2h6"/></g><path class="mark-flame" d="M12 12.4c1.6 1.8 2.3 3 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.2.7-2.4 2.3-4.2z"/></svg><span>Eidolon</span></a></p>
-      <p class="dateline">v0.2.0, December 2026</p>
+      <p class="dateline">v0.3.0, December 2026</p>
       <nav class="site-nav" aria-label="Site">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="safety.html">Safety</a></li>
           <li><a href="pipeline.html">Pipeline</a></li>
-          <li><a href="autopilot.html">Autopilot</a></li>
           <li><a href="glossary.html" aria-current="page">Glossary</a></li>
           <li><a href="release.html">Release</a></li>
           <li><a href="about.html">Makers</a></li>
@@ -56,7 +55,7 @@
           <li><a href="#rules"><span class="n">2</span>Your safety rules</a></li>
           <li><a href="#build"><span class="n">3</span>A build</a></li>
           <li><a href="#agents"><span class="n">4</span>The agents</a></li>
-          <li><a href="#autopilot"><span class="n">5</span>Autopilot</a></li>
+          <li><a href="#interview"><span class="n">5</span>The interview</a></li>
         </ol>
       </nav>
 
@@ -72,13 +71,14 @@
             <div id="t-skill"><dt>Skill</dt><dd>A folder of instructions that Claude Code loads when a task matches. Eidolon is a skill, and so is Setup.</dd></div>
             <div id="t-plugin"><dt>Plugin</dt><dd>A package that Claude Code installs. It can hold skills, agent files and hooks. The first way to install Eidolon is as a plugin.</dd></div>
             <div id="t-hearth"><dt>Hearth</dt><dd>The installer for Eidolon and Setup, and the place the released versions come from. It comes as a plugin, a zip file and an npm package.</dd></div>
-            <div id="t-mode"><dt>Mode</dt><dd>One of the three ways Eidolon works: setup, build or autopilot. Eidolon picks the mode from your request and says which one it picked.</dd></div>
+            <div id="t-mode"><dt>Mode</dt><dd>One of the two ways Eidolon works: setup or build. Eidolon picks the mode from your request and says which one it picked.</dd></div>
             <div id="t-setup"><dt>Setup</dt><dd>The mode that gets a project ready for Claude. It reads the project, shows one plan and writes the files after one yes. Setup is also the name of the second skill.</dd></div>
             <div id="t-build"><dt>Build</dt><dd>The mode that takes one work item from a written spec to one commit.</dd></div>
             <div id="t-claude-md"><dt>CLAUDE.md</dt><dd>The file of project facts and rules that Claude reads at the start of each session. Setup writes it, or adds to the one that is there.</dd></div>
             <div id="t-session"><dt>Session</dt><dd>One run of Claude Code, from start to close. A session remembers nothing from an earlier session unless a file holds it.</dd></div>
             <div id="t-work-item"><dt>Work item</dt><dd>One thing to build, change or fix. A build starts from one.</dd></div>
             <div id="t-commit"><dt>Commit</dt><dd>A saved snapshot of the files of a project in git. Each commit has an id. The id is a hash.</dd></div>
+            <div id="t-unattended"><dt>Loop, goal and schedule</dt><dd>Three commands of Claude Code for work that runs on its own. <code>/loop</code> repeats a prompt, <code>/goal</code> runs until a condition holds and <code>/schedule</code> makes a cloud scheduled task. Eidolon 0.3 has no mode for this work. It names the commands and stops. See <a href="index.html#unattended">work that runs on its own</a>.</dd></div>
             <div id="t-worktree"><dt>Worktree</dt><dd>A second folder with its own copy of the project files, kept by git. An agent can work there and leave your files alone.</dd></div>
           </dl>
         </div>
@@ -90,26 +90,26 @@
           <div><span class="kicker">Chapter <span class="num">2</span></span><h2 id="rules-h">Your safety rules</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">Eidolon wires no hooks by default. These words describe the rules you pick in setup, and the example guard pack that you can add.</p>
+          <p class="initial">Eidolon wires no hooks by default. These words describe the rules you pick in setup, and what Eidolon 0.3 leaves to Claude Code.</p>
           <dl class="facts">
             <div id="t-tool-call"><dt>Tool call</dt><dd>One action that Claude asks Claude Code to do: run a command, read or write a file, or start an agent. Hooks and rules look at one tool call at a time.</dd></div>
             <div id="t-hook"><dt>Hook</dt><dd>A small program that Claude Code runs at a set moment, such as just before a tool call. It can block the call, ask you or add a note.</dd></div>
             <div id="t-safety-rule"><dt>Safety rule</dt><dd>A rule that you pick for a project, such as never to force-push. Eidolon ships none. It writes the ones you pick.</dd></div>
             <div id="t-generated-rule"><dt>Generated rule</dt><dd>A safety rule that Eidolon writes for one project because you asked for it. It is a permission rule, a hookify rule or a native guard.</dd></div>
-            <div id="t-permission-rule"><dt>Permission rule</dt><dd>An entry in the settings file that makes Claude Code itself refuse a command or ask you first. It needs no hook, so it holds when a hook fails. See <a href="safety.html#permission-rule">the permission rule section</a>.</dd></div>
+            <div id="t-permission-rule"><dt>Permission rule</dt><dd>An entry in the settings file that makes Claude Code itself refuse a command or ask you first. It needs no hook, so it holds when a hook fails. A deny rule blocks in every permission mode. See <a href="safety.html#permission-rule">the permission rule section</a>.</dd></div>
             <div id="t-hookify-rule"><dt>Hookify rule</dt><dd>A small rule file that the hookify plugin reads. It warns about a command or a file edit that matches a pattern, or blocks it. The message reaches you and not Claude. See <a href="safety.html#hookify-rule">the hookify rule section</a>.</dd></div>
             <div id="t-native-guard"><dt>Native guard</dt><dd>A small hook of your own project. It is a copy of a starter file, wired in the settings file. It can tell Claude why it stopped a call. See <a href="safety.html#native-guard">the native guard section</a>.</dd></div>
             <div id="t-fire"><dt>Fire a rule</dt><dd>To run a rule on a made-up sample of a tool call and read its answer. The real command does not run. A permission rule cannot fire this way, so Eidolon reads it back from the settings file and reports it as host-checked. See <a href="safety.html#own">how setup writes your rules</a>.</dd></div>
             <div id="t-verdict"><dt>Block, ask, advise</dt><dd>The three answers a guard can give. Block stops the call and tells Claude why. Ask puts the question to you. Advise lets the call run with a note. See <a href="safety.html#verdicts">the verdicts</a>.</dd></div>
-            <div id="t-guard-pack"><dt>Guard pack</dt><dd>The six example hooks in the hooks folder, with a deny floor and a policy manifest. You add it with one command and remove it with another. Nothing wires it by default. See <a href="safety.html#pack">the guard pack chapter</a>.</dd></div>
-            <div id="t-deny-floor"><dt>Deny floor</dt><dd>The permission rules that the guard pack adds to refuse a few dangerous commands, such as a force push. Claude Code checks them itself. See <a href="safety.html#floor">the deny floor section</a>.</dd></div>
-            <div id="t-wire"><dt>Wire and unwire</dt><dd>To wire a hook is to add the entry in the settings file that makes Claude Code run it. To unwire it is to take that entry out again.</dd></div>
-            <div id="t-policy-manifest"><dt>Policy manifest</dt><dd>The file <code>.eidolon/policy-manifest.json</code>. It records which hook entries and deny rules the guard pack wired. Unwire removes only what it lists.</dd></div>
-            <div id="t-lane"><dt>Lane</dt><dd>The folders that one worker may write to. The guard pack enforces a lane from a file. Without the pack, the write root in the brief is the rule. See <a href="safety.html#lanes">the write lanes section</a>.</dd></div>
+            <div id="t-guard-pack"><dt>Guard pack</dt><dd>The example hooks that Eidolon 0.1 and 0.2 shipped: six hook handlers, a set of permission deny rules and a policy manifest. They judged each tool call from its text. Eidolon 0.3 retired the pack. Its installer refuses a project that still runs it. See <a href="safety.html#pack">the retired guard pack chapter</a>.</dd></div>
+            <div id="t-wire"><dt>Wire and unwire</dt><dd>To wire a hook is to add the entry in the settings file that makes Claude Code run it. To unwire it is to take that entry out again. Eidolon 0.3 has no unwire of its own. The 0.2 installer takes out the wiring of the guard pack.</dd></div>
+            <div id="t-policy-manifest"><dt>Policy manifest</dt><dd>The file <code>.eidolon/policy-manifest.json</code>. The guard pack of Eidolon 0.1 and 0.2 recorded in it the hook entries and deny rules that it wired. Eidolon 0.3 writes no such file. Its installer reads one to tell that a project is still wired.</dd></div>
+            <div id="t-write-root"><dt>Write root</dt><dd>The folders that the brief of a worker names as the place it may write. The conductor checks the diff against the write roots of the plan. See <a href="safety.html#gaps">the known gaps</a>.</dd></div>
             <div id="t-lexical-check"><dt>Lexical check</dt><dd>A check that reads the text of a command or a file and not what happens when it runs. A command spelled in an unusual way can get past it. See <a href="safety.html#posture">the posture chapter</a>.</dd></div>
             <div id="t-defense-in-depth"><dt>Defense in depth</dt><dd>Several partial protections that stack. None of them is a wall. Eidolon describes its hooks and rules this way. See <a href="safety.html#posture">the posture chapter</a>.</dd></div>
-            <div id="t-sandbox"><dt>Sandbox</dt><dd>A wall that the system builds around a program. The hooks and rules of Eidolon are not one.</dd></div>
-            <div id="t-fail-open"><dt>Fail open</dt><dd>A check fails open when it crashes or its file is gone, and the action still goes ahead. An older Claude Code lets a hook fail open.</dd></div>
+            <div id="t-sandbox"><dt>Sandbox</dt><dd>A wall that the system builds around a program. Claude Code has one for shell commands. It runs on macOS, Linux and WSL2, and not on native Windows. The hooks and rules of Eidolon are not one. See <a href="safety.html#isolation">the isolation chapter</a>.</dd></div>
+            <div id="t-fail-open"><dt>Fail open</dt><dd>A check fails open when it crashes or its file is gone, and the action still goes ahead. A hook whose file is gone fails open, unless its entry sets <code>onFailure</code> to <code>block</code> on Claude Code 2.1.295 or newer. The entries of the retired guard pack did.</dd></div>
+            <div id="t-isolation"><dt>Isolation</dt><dd>What limits the reach of a command. Eidolon leaves it to Claude Code: deny rules, git, and the sandbox or a container. See <a href="safety.html#isolation">the isolation chapter</a>.</dd></div>
           </dl>
         </div>
       </section>
@@ -127,7 +127,7 @@
             <div id="t-human-stop"><dt>Human stop</dt><dd>A point where a build waits for your answer. A standard build has two: the spec and the final review. High risk adds the plan. See <a href="pipeline.html#stops">the stops section</a>.</dd></div>
             <div id="t-consent-moment"><dt>Consent moment</dt><dd>Eidolon asks you first, at any tier, before one of five actions.<ul><li>Install a skill or a plugin.</li><li>Seat the primary persona.</li><li>Deploy a change.</li><li>Run something that you cannot undo.</li><li>Send destructive work to an agent.</li></ul> See <a href="pipeline.html#consent">the consent moments</a>.</dd></div>
             <div id="t-wave-plan"><dt>Wave plan</dt><dd>The file that a build writes before it starts agents in parallel. It lists the work items, the count of agent runs and the stops. See <a href="pipeline.html#waves">the wave plan chapter</a>.</dd></div>
-            <div id="t-executor"><dt>Executor</dt><dd>The script <code>workflows/eidolon-pipeline.js</code>. It runs the build chains, the gate, the review lenses and the fix rounds with no pause between agents. See <a href="pipeline.html#executor">the executor chapter</a>.</dd></div>
+            <div id="t-executor"><dt>Executor</dt><dd>The script <code>workflows/eidolon-pipeline.js</code>. It runs the build chains, the gate, the review lenses and the fix rounds with no pause between agents. A standard or high-risk build needs the Workflow tool of Claude Code 2.1.154 or newer. See <a href="pipeline.html#executor">the executor chapter</a>.</dd></div>
             <div id="t-chain"><dt>Chain</dt><dd>A list of work items that run one after another. Items that touch the same files go in one chain. All chains run at the same time.</dd></div>
             <div id="t-gate"><dt>Gate</dt><dd>The own check commands of the project, such as its tests, run as one check. The conductor runs the gate itself and reads what it prints.</dd></div>
             <div id="t-lens"><dt>Lens</dt><dd>One reviewer that checks the change for one kind of problem, such as security or accessibility. A lens only reads. It changes nothing.</dd></div>
@@ -166,7 +166,7 @@
             <div id="t-anchor"><dt>Anchor</dt><dd>A named standard that a persona holds its work to, such as a security checklist. Eidolon never seats a persona that has no anchor.</dd></div>
             <div id="t-seat"><dt>Seat</dt><dd>To seat a persona is to give an agent that named role.</dd></div>
             <div id="t-roster"><dt>Roster</dt><dd>The fixed team of personas. Each one has a file in <code>references/personas</code> and a runnable agent file in <code>agents</code>. See <a href="pipeline.html#agents">the roster chapter</a>.</dd></div>
-            <div id="t-agent-file"><dt>Agent file</dt><dd>A file that makes a persona runnable. It sets the tools, the model and the effort. The roster has 17 of them. See <a href="pipeline.html#agents">the roster chapter</a>.</dd></div>
+            <div id="t-agent-file"><dt>Agent file</dt><dd>A file that makes a persona runnable. It sets the tools, the model and the effort. The roster has 16 of them. See <a href="pipeline.html#agents">the roster chapter</a>.</dd></div>
             <div id="t-model-tier"><dt>Model tier</dt><dd>A grade of model for a kind of job: the driver chair, premium judgment, workhorse and fast mechanical. Risk picks the tier. See <a href="pipeline.html#models">the model tiers section</a>.</dd></div>
             <div id="t-primary-persona"><dt>Primary persona</dt><dd>Your own day-to-day agent for one project. Setup builds it and seats it once, after your yes.</dd></div>
             <div id="t-swarm"><dt>Swarm</dt><dd>The set of agents that share one role in one stage, such as the security swarm.</dd></div>
@@ -174,23 +174,19 @@
         </div>
       </section>
 
-      <section class="chapter split" id="autopilot" aria-labelledby="autopilot-h">
+      <section class="chapter split" id="interview" aria-labelledby="interview-h">
         <header class="chapter-head">
           <svg class="vignette" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="32" r="10"/><circle cx="19" cy="32" r="4"/><path d="M29 32h27"/><path d="M48 32v8M54 32v6M40 32v5"/></g></svg>
-          <div><span class="kicker">Chapter <span class="num">5</span></span><h2 id="autopilot-h">Autopilot</h2></div>
+          <div><span class="kicker">Chapter <span class="num">5</span></span><h2 id="interview-h">The interview</h2></div>
         </header>
         <div class="chapter-body">
-          <p class="initial">Autopilot is for work that runs on its own. These words name its four shapes and the interview that comes before them.</p>
+          <p class="initial">Eidolon asks before it builds. These words name the parts of the interview.</p>
           <dl class="facts">
-            <div id="t-goal"><dt>Goal</dt><dd>Autopilot that runs until a stated check passes. It runs in your session. After each turn, a small fast model checks the condition. See <a href="autopilot.html#shapes">the four shapes</a>.</dd></div>
-            <div id="t-loop"><dt>Loop</dt><dd>Autopilot that repeats in your open session. The minimum interval is 1 minute. See <a href="autopilot.html#shapes">the four shapes</a>.</dd></div>
-            <div id="t-routine"><dt>Routine</dt><dd>Autopilot that runs in the cloud on a schedule, an API call or a GitHub event. The minimum interval is 1 hour. See <a href="autopilot.html#shapes">the four shapes</a>.</dd></div>
-            <div id="t-desktop-task"><dt>Desktop task</dt><dd>A scheduled task that runs on your machine with your local files. The machine must be on. See <a href="autopilot.html#shapes">the four shapes</a>.</dd></div>
-            <div id="t-brain-dump"><dt>Brain dump</dt><dd>An invitation at the start of the interview to describe the work in your own words, as long and as messy as you like. See <a href="autopilot.html#dump">the brain dump chapter</a>.</dd></div>
+            <div id="t-interview"><dt>Interview</dt><dd>The way Eidolon asks: one question at a time, with answers to pick, no wrong answers and a reflect-back of what it heard. See <a href="index.html#interview-rules">the interview rules</a>.</dd></div>
+            <div id="t-brain-dump"><dt>Brain dump</dt><dd>An invitation at the start of the interview to describe the work in your own words, as long and as messy as you like. See <a href="index.html#dump">the brain dump section</a>.</dd></div>
             <div id="t-chip"><dt>Chip</dt><dd>A ready-made answer that you pick with one tap. Every question has a few chips, plus skip and other.</dd></div>
-            <div id="t-reflect-back"><dt>Reflect-back</dt><dd>A short list of what Claude heard, in your words. You say yes before anything starts.</dd></div>
-            <div id="t-proposed-default"><dt>Proposed default</dt><dd>An answer that Eidolon suggests for a field that is still empty. One yes confirms all of them. The permission posture is the one exception. See <a href="autopilot.html#gaps">the questions chapter</a>.</dd></div>
-            <div id="t-permission-posture"><dt>Permission posture</dt><dd>How a run that nobody watches handles permission prompts: with an allowlist or in auto mode. Eidolon never proposes it. It asks every time. See <a href="autopilot.html#gaps">the questions chapter</a>.</dd></div>
+            <div id="t-reflect-back"><dt>Reflect-back</dt><dd>A short list of what Claude heard, in your words. You say yes before anything starts. See <a href="index.html#dump">the brain dump section</a>.</dd></div>
+            <div id="t-proposed-default"><dt>Proposed default</dt><dd>An answer that Eidolon suggests for a field that is still empty. One yes confirms all of them. See <a href="index.html#defaults">the questions section</a>.</dd></div>
           </dl>
         </div>
       </section>
@@ -203,7 +199,7 @@
         <h2>Colophon</h2>
         <p>Every claim on these pages traces to a document in the three repositories, or the page says that it has none.</p>
         <p>The pages are static HTML and one stylesheet. The pages with copy buttons carry one small first-party script for those buttons, with no external scripts and no tracking. Every version number on these pages comes from one file, versions.json, and the checker refuses a page that disagrees with it. The type is Fraunces, Instrument Sans and IBM Plex Mono, from Google Fonts. The drawings are inline SVG.</p>
-        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.2.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
+        <p>Eidolon, Setup and Hearth are released under the <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/LICENSE">MIT License</a>. The people whose work they build on are named in <a href="https://github.com/eidolonofficial/Hearth/blob/v0.3.0/CREDITS.md">CREDITS.md</a> in the Hearth repository. The <a href="about.html">Makers page</a> says who made them and why.</p>
         <p>New to the words? The <a href="glossary.html">Glossary</a> explains each term in plain language.</p>
       </div>
     </div>

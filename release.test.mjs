@@ -113,7 +113,8 @@ const refusals = [
   ['a history row with another commit', (dir) => edit(dir, 'index.html', `<code>${history.commit}</code>`, '<code>0000000</code>'),
     /index\.html: the ledger lacks the row for [\w-]+ v[0-9.]+,/, /index\.html: the ledger holds a row that versions\.json does not: .*0000000/],
   ['a ledger without the Setup row', (dir) => edit(dir, 'release.html', /\s*<tr><th scope="row"><a href="[^"]*">eidolon-setup [^\n]*/g, ''), /release\.html: the ledger lacks the row for eidolon-setup v/],
-  ['a current tag without its ledger row', (dir) => { versions(dir, (v) => { v.setup.tag = 'v0.3.0'; }); run(dir); }, /index\.html: the ledger lacks the row for eidolon-setup v0\.3\.0/, /release\.html: the ledger lacks the row for eidolon-setup v0\.3\.0/],
+  // A tag that no release will reach: v0.3.0 stood here until it became the current tag and so had its rows.
+  ['a current tag without its ledger row', (dir) => { versions(dir, (v) => { v.setup.tag = 'v99.0.0'; }); run(dir); }, /index\.html: the ledger lacks the row for eidolon-setup v99\.0\.0/, /release\.html: the ledger lacks the row for eidolon-setup v99\.0\.0/],
   ['no ledger on any page', (dir) => { for (const f of ['index.html', 'release.html']) edit(dir, f, 'Tag commit', 'Commit'); }, /no page holds a ledger/],
   ['a rule that matches no page', (dir) => edit(dir, 'index.html', 'Download Hearth v', 'Get Hearth v'), /no page matches the rule \/Download Hearth v/],
   ['a gap list that nobody compared at the current tag', (dir) => { versions(dir, (v) => { v.gaps = 'v0.0.1'; }); run(dir); }, /the known gaps were compared with hooks\/README\.md at v0\.0\.1/],
